@@ -23,7 +23,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         aria-label={`${profile.name}, home`}
         className="block min-h-[15rem] flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
       >
-        <PortraitCover className="h-full" priority sizes="(min-width: 1024px) 296px, 86vw">
+        <PortraitCover className="h-full" priority sizes="(min-width: 1536px) 352px, (min-width: 1024px) 328px, 86vw">
           <p className="eyebrow">Portfolio</p>
           <p className="mt-1 font-serif text-[1.7rem] leading-[1.1] tracking-[-0.02em] text-fg">{profile.name}</p>
           <p className="mt-1 text-[13px] text-fg-muted">{profile.role}</p>

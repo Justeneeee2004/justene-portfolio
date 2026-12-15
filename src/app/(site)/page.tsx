@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
 import { Panel, SeeAll } from "@/components/ui/panel";
@@ -105,7 +105,7 @@ export default function OverviewPage() {
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:col-span-4 xl:flex xl:flex-col xl:gap-5">
           <section
-            className="rise flex flex-col rounded-[22px] bg-surface p-6 shadow-card ring-1 ring-border sm:p-8"
+            className="rise flex flex-col rounded-[22px] bg-surface p-6 shadow-card ring-1 ring-border sm:p-8 xl:p-6 2xl:p-8"
             style={rise(2)}
           >
             <h2 className="eyebrow">Availability</h2>
@@ -129,10 +129,9 @@ export default function OverviewPage() {
                 <dd className="min-w-0">
                   <a
                     href={`mailto:${profile.email}`}
-                    className="inline-flex max-w-full items-center gap-1.5 text-fg underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-accent"
+                    className="text-fg underline decoration-border-strong underline-offset-4 transition-colors [overflow-wrap:anywhere] hover:decoration-accent"
                   >
-                    <Mail size={13} strokeWidth={1.75} aria-hidden="true" className="shrink-0 text-fg-subtle" />
-                    <span className="truncate">{profile.email}</span>
+                    {profile.email}
                   </a>
                 </dd>
               </div>
@@ -141,7 +140,7 @@ export default function OverviewPage() {
 
           {proof && testimonial && pull && (
             <figure
-              className="rise relative flex flex-col overflow-hidden rounded-[22px] bg-surface p-6 shadow-card ring-1 ring-border sm:p-8 xl:flex-1"
+              className="rise relative flex flex-col overflow-hidden rounded-[22px] bg-surface p-6 shadow-card ring-1 ring-border sm:p-8 xl:flex-1 xl:p-6 2xl:p-8"
               style={rise(3)}
             >
               <p className="eyebrow">Client words</p>

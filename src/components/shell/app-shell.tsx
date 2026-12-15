@@ -4,7 +4,7 @@ import { MobileNav } from "./mobile-nav";
 /** Dashboard frame: sticky sidebar on desktop, top bar with a menu drawer on smaller screens. */
 export function AppShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-dvh w-full lg:grid lg:grid-cols-[18.5rem_minmax(0,1fr)]">
+    <div className="min-h-dvh w-full lg:grid lg:grid-cols-[20.5rem_minmax(0,1fr)] 2xl:grid-cols-[22rem_minmax(0,1fr)]">
       <aside className="sticky top-0 hidden h-dvh border-r border-border bg-surface lg:block">
         <SidebarContent />
       </aside>
