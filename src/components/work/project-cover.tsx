@@ -253,10 +253,6 @@ export function ProjectCover({
         className
       )}
     >
-      <div
-        aria-hidden="true"
-        className="bg-grid-dots absolute inset-0 opacity-70 [mask-image:radial-gradient(75%_70%_at_50%_50%,black,transparent)]"
-      />
       {result ? (
         <>
           <div

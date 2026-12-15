@@ -24,10 +24,6 @@ export function PortraitCover({
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[radial-gradient(120%_90%_at_72%_12%,var(--cover-from),var(--cover-to)_72%)]"
       />
-      <div
-        aria-hidden="true"
-        className="bg-grid-dots absolute inset-0 -z-10 opacity-50 [mask-image:linear-gradient(to_bottom,black,transparent_65%)]"
-      />
       <div className="absolute inset-x-0 top-3 bottom-0">
         <Image
           src={profile.photo}

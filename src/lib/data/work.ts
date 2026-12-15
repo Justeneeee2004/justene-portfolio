@@ -311,45 +311,6 @@ export const work: WorkDetail[] = [
     ],
   },
   {
-    slug: "ai-property-inspection",
-    title: "AI Property Inspection Platform",
-    type: "web",
-    shortDescription:
-      "Rental inspections on a guided phone camera. AI marks damage live and builds the condition report.",
-    thumbnail: "",
-    images: [],
-    tags: ["AI Vision", "FastAPI", "Next.js", "Expo"],
-    year: 2026,
-    status: "Beta · launch planned for early 2027",
-    role: "Built v1 solo, then one of three developers",
-    problem:
-      "Move-in and move-out inspections are slow and manual. When a tenant disputes damage, the manager has little photo evidence to back the claim.",
-    solution:
-      "Tenants or inspectors walk the property with a guided phone camera. A custom detector and a vision model mark damage on screen and capture the evidence. Managers review inspections, maintenance, and disputes in a web console. Owners and contractors get their own portals.",
-    results: [
-      "Built the first full version solo in 6 weeks",
-      "Custom damage detector trained on 12,522 images across 8 damage classes",
-      "Damage boxes in about 30 ms per frame, with a full AI scan every 4–5 s",
-      "In beta with testers, with launch planned for early 2027",
-    ],
-    techStack: [
-      "Python + FastAPI",
-      "Redis (arq worker)",
-      "Supabase (Postgres, Auth, Storage)",
-      "Next.js 15",
-      "React 19",
-      "TypeScript",
-      "Expo React Native",
-      "RF-DETR (custom detector)",
-      "Qwen vision via OpenRouter",
-      "Docker",
-    ],
-    claudeCode: {
-      summary:
-        "Built with Claude Code as a pair programmer. 1,063 of the 1,216 commits in the first version are co-authored with Claude.",
-    },
-  },
-  {
     slug: "rallyo",
     title: "Rallyo — Pickleball Community Platform",
     type: "web",
@@ -395,44 +356,6 @@ export const work: WorkDetail[] = [
     ],
   },
   {
-    slug: "marketing-agent-platform",
-    title: "Marketing Agent Platform",
-    type: "web",
-    shortDescription:
-      "A console to build, test, and ship marketing AI agents, and a workspace where marketers brief them and make ads.",
-    thumbnail: "",
-    images: [],
-    tags: ["AI Agents", "Node.js", "PostgreSQL", "OpenRouter"],
-    year: 2026,
-    status: "In production",
-    role: "Main developer since day one (Jul 2026)",
-    problem:
-      "A small marketing team needs copy, briefs, and ad creatives without waiting on a developer. Agents still in testing must never reach live accounts.",
-    solution:
-      "Built a console to create agents, test them, and promote them from dev to beta to production. It shows the fleet, a trace timeline, failure triage, and run comparisons, updated live. Marketers get a plain workspace: brief an agent, generate on-brand image and video ads, keep approved files in a library, and schedule posts.",
-    results: [
-      "7 AI agents in production, from strategy to ad video",
-      "About 5,200 automated tests; every pull request is tested and staging deploys itself",
-      "Image ads in 4:5, 9:16, and 1:1",
-      "251 releases since July 2026",
-    ],
-    techStack: [
-      "Node 24 + TypeScript",
-      "PostgreSQL",
-      "Vanilla JS (JSDoc-checked)",
-      "OpenClaw agent runtime",
-      "OpenRouter (Gemini 2.5 Flash, GPT Image)",
-      "Kling, Seedance, Veo (video)",
-      "n8n",
-      "MCP",
-      "GitHub Actions",
-    ],
-    claudeCode: {
-      summary:
-        "Agent-driven development: I direct Claude Code, review every change, and ship. Nearly all of the 2,855 commits were written this way.",
-    },
-  },
-  {
     slug: "praise-apostolic",
     title: "Praise Apostolic Pentecostals",
     type: "web",
@@ -474,40 +397,6 @@ export const work: WorkDetail[] = [
     ],
   },
   {
-    slug: "marketing-ops-automation",
-    title: "Marketing Ops Follow-ups & Morning Brief",
-    type: "automation",
-    shortDescription:
-      "ClickUp rules and an n8n workflow that chase task owners and send the marketing lead one brief each morning.",
-    thumbnail: "",
-    images: [],
-    tags: ["n8n", "ClickUp", "Docker", "Telegram"],
-    year: 2026,
-    nodes: 15,
-    status: "In production since Dec 2026",
-    role: "Owner: design, build, tests, deploy",
-    problem:
-      "The marketing lead kept chasing people for updates. 21 of 24 open tasks had no due date, and 10 had no owner.",
-    solution:
-      "Set up the ClickUp workspace with fields, views, an intake form, and rules that remind owners about due dates and go-lives. An n8n workflow sends the lead one message each weekday morning with only what needs them: going live soon, missed, overdue, waiting on them, or missing an owner or date.",
-    results: [
-      "One morning brief instead of chasing people for updates",
-      "63 unit tests, and 7 paths tested live before launch",
-      "Scheduled run finishes in 1.8 s",
-      "Hosted n8n with a local standby and a one-command switch-over",
-    ],
-    techStack: [
-      "n8n 2.x",
-      "ClickUp API + Automations",
-      "ClickUp Forms",
-      "Node.js",
-      "Docker Compose",
-      "Dokploy",
-      "PostgreSQL",
-      "Telegram (error alerts)",
-    ],
-  },
-  {
     slug: "zappify-funnel",
     title: "Zappify Sales Funnel",
     type: "web",
@@ -541,8 +430,11 @@ export const work: WorkDetail[] = [
     type: "web",
     shortDescription:
       "No-login form where staff map their repetitive work, with autosave, resume links, and Word export.",
-    thumbnail: "",
-    images: [],
+    thumbnail: "/discovery-worksheet/01-form.png",
+    images: [
+      "/discovery-worksheet/01-form.png",
+      "/discovery-worksheet/02-task.png",
+    ],
     tags: ["Cloudflare Workers", "D1", "Vanilla JS"],
     year: 2026,
     status: "Live",
@@ -565,8 +457,10 @@ export const work: WorkDetail[] = [
     type: "tool",
     shortDescription:
       "Marketing videos as code. Claude turns a brief into Remotion settings, and one script renders every format.",
-    thumbnail: "",
-    images: [],
+    thumbnail: "/claude-video-studio/01-studio.png",
+    images: [
+      "/claude-video-studio/01-studio.png",
+    ],
     tags: ["Remotion", "Claude Code", "FFmpeg", "TypeScript"],
     year: 2026,
     repoUrl: "https://github.com/Justeneeee2004/claude-video-studio",
@@ -592,8 +486,11 @@ export const work: WorkDetail[] = [
     type: "tool",
     shortDescription:
       "My full Claude Code environment in one repo, rebuilt on any machine by one installer.",
-    thumbnail: "",
-    images: [],
+    thumbnail: "/claude-code-setup/01-readme.png",
+    images: [
+      "/claude-code-setup/01-readme.png",
+      "/claude-code-setup/02-repo.png",
+    ],
     tags: ["Claude Code", "MCP", "Bash", "PowerShell"],
     year: 2026,
     repoUrl: "https://github.com/Justeneeee2004/claude-code-setup",
@@ -615,8 +512,10 @@ export const work: WorkDetail[] = [
     type: "tool",
     shortDescription:
       "A /switch command that changes Claude accounts mid-conversation, and a status line with live usage bars.",
-    thumbnail: "",
-    images: [],
+    thumbnail: "/claude-account-switch/01-status-line.png",
+    images: [
+      "/claude-account-switch/01-status-line.png",
+    ],
     tags: ["Claude Code", "Node.js", "CLI"],
     year: 2026,
     role: "Extended a teammate's multi-account launcher",

@@ -138,11 +138,6 @@ body::after {
     color: var(--fg-subtle);
   }
 
-  /* Dot grid for project covers. */
-  .bg-grid-dots {
-    background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
-    background-size: 18px 18px;
-  }
 }
 
 /* Entrance: content rises into place in a short cascade. Set --i for the order. */
