@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Mail } from "lucide-react";
 import { ArrowSwap } from "@/components/ui/arrow-swap";
+import { GlowOrb } from "@/components/ui/glow-orb";
 import { BrandIcon } from "@/components/ui/brand-icon";
 import { PageHeader, Panel } from "@/components/ui/panel";
 import { BookCallButton } from "@/components/contact/book-call-button";
@@ -44,10 +45,7 @@ export default function ContactPage() {
             className="rise relative isolate overflow-hidden rounded-[22px] bg-feature p-7 text-feature-fg shadow-lift ring-1 ring-border"
             style={rise(2)}
           >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-20 -right-16 -z-10 h-64 w-64 rounded-full bg-accent/30 blur-3xl"
-            />
+            <GlowOrb className="-top-20 -right-16 -z-10 h-64 w-64" rest={0.3} />
             <p className="eyebrow text-feature-fg/55">Prefer to talk</p>
             <h2 className="mt-3 font-serif text-[1.9rem] leading-[1.1] tracking-[-0.02em]">Book a 30-minute call</h2>
             <p className="mt-2 text-[14px] text-feature-fg/65">No pitch. Pick a time that suits you.</p>

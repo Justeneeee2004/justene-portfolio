@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowSwap } from "@/components/ui/arrow-swap";
+import { GlowOrb } from "@/components/ui/glow-orb";
 import { Magnetic } from "@/components/ui/magnetic";
 import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
@@ -258,10 +259,7 @@ export default function OverviewPage() {
         className="rise relative isolate overflow-hidden rounded-[22px] bg-feature p-7 text-feature-fg ring-1 ring-border shadow-lift sm:p-10"
         style={rise(12)}
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-32 -left-20 -z-10 h-80 w-80 rounded-full bg-accent/30 blur-3xl"
-        />
+        <GlowOrb className="-bottom-32 -left-20 -z-10 h-80 w-80" rest={0.3} />
         <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="eyebrow text-feature-fg/55">Let&apos;s work together</p>

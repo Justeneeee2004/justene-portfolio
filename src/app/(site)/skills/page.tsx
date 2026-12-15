@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BrandIcon } from "@/components/ui/brand-icon";
 import { Chip } from "@/components/ui/chip";
+import { GlowOrb } from "@/components/ui/glow-orb";
 import { PageHeader } from "@/components/ui/panel";
 import { skillCategories } from "@/lib/data/skills";
 import { cn, rise } from "@/lib/utils";
@@ -41,13 +42,11 @@ export default function SkillsPage() {
               spans[i]
             )}
             style={rise(i + 1)}
-            data-spotlight
+            // The dark card has its own glow that follows the pointer.
+            data-spotlight={c.primary ? undefined : true}
           >
             {c.primary && (
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-24 -right-16 h-72 w-72 rounded-full bg-accent/25 blur-3xl"
-              />
+              <GlowOrb className="-top-24 -right-16 h-72 w-72" rest={0.25} />
             )}
             <div className="relative flex items-center gap-3">
               <span
