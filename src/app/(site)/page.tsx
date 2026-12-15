@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowSwap } from "@/components/ui/arrow-swap";
 import { GlowOrb } from "@/components/ui/glow-orb";
+import { Globe } from "@/components/ui/globe";
 import { Magnetic } from "@/components/ui/magnetic";
 import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
@@ -144,23 +145,26 @@ export default function OverviewPage() {
 
           {proof && testimonial && pull && (
             <figure
-              className="rise relative flex flex-col overflow-hidden rounded-[22px] bg-surface p-6 shadow-card ring-1 ring-border sm:p-8 xl:flex-1 xl:p-6 2xl:p-8"
+              className="rise @container relative isolate flex flex-col overflow-hidden rounded-[22px] bg-surface p-6 shadow-card ring-1 ring-border sm:p-8 xl:flex-1 xl:p-6 2xl:p-8"
               style={rise(3)}
             >
-              <p className="eyebrow">Client words</p>
+              {/* Rises from the bottom-right corner, sized to the card so it clears the text.
+                  Side by side (md to lg) the card is taller, so the globe sits higher. */}
+              <Globe className="absolute right-0 bottom-0 -z-10 w-[min(85cqw,220px)] translate-x-[42%] translate-y-[38%] md:w-[min(95cqw,300px)] md:translate-y-[25%] xl:w-[min(80cqw,300px)] xl:translate-y-[38%]" />
+              <div className="flex items-center justify-between gap-3">
+                <p className="eyebrow">Client words</p>
+                <SeeAll href={`/work/${proof.slug}`} label="See project" />
+              </div>
               <blockquote className="mt-4 font-serif text-[clamp(1.45rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-fg text-balance">
                 <span className="text-accent-ink">&ldquo;</span>
                 {pull}
                 <span className="text-accent-ink">&rdquo;</span>
               </blockquote>
-              <figcaption className="mt-auto flex items-end justify-between gap-4 pt-6 text-[13px]">
-                <span className="min-w-0">
-                  <span className="block font-medium text-fg">{testimonial.author}</span>
-                  <span className="block text-fg-muted">
-                    {testimonial.role}, {testimonial.business}
-                  </span>
+              <figcaption className="mt-auto max-w-[11rem] pt-6 text-[13px]">
+                <span className="block font-medium text-fg">{testimonial.author}</span>
+                <span className="block text-fg-muted">
+                  {testimonial.role}, {testimonial.business}
                 </span>
-                <SeeAll href={`/work/${proof.slug}`} label="See project" />
               </figcaption>
             </figure>
           )}
