@@ -7,25 +7,26 @@ import { cn } from "@/lib/utils";
 
 export type Location = [lat: number, lng: number];
 
-/** A client on the globe. Their words pop up from their dot each time it turns to the front. */
+/** A client on the globe. Each time their dot turns to the front, their words pop up
+ * around it as a short run of small bubbles, one per line. */
 export interface GlobePin {
   location: Location;
-  /** A short line from the client, shown word for word. */
-  quote: string;
+  /** The client's words, one bubble per line, shown word for word and in order. */
+  lines: string[];
   author: string;
   /** Shown after the name, such as the client's city. */
   detail: string;
 }
 
 const THETA = 0.12;
-// Radians per millisecond while no client is near the front: a turn then takes 8 seconds.
-const SPIN = (Math.PI * 2) / 8_000;
-// Near the front the turn slows to 6% of that speed, which leaves about six seconds to read
-// each bubble. SLOW_WIDTH is the width of that slow stretch, in radians.
-const SLOW = 0.94;
-const SLOW_WIDTH = 0.4;
-// A bubble shows while its dot is within this many radians (about 23 degrees) of the front.
-const WINDOW = 0.4;
+// Radians per millisecond while no client is near the front: a turn then takes 7 seconds.
+const SPIN = (Math.PI * 2) / 7_000;
+// Near the front the turn slows to 3% of that speed, which leaves about eight seconds to
+// read the bubbles. SLOW_WIDTH is the width of that slow stretch, in radians.
+const SLOW = 0.97;
+const SLOW_WIDTH = 0.45;
+// Bubbles show while their dot is within this many radians (about 24 degrees) of the front.
+const WINDOW = 0.42;
 // Pins closer together than this (radians of arc, about 6 degrees) share a dot and take turns.
 const SAME_DOT = 0.1;
 // The first client starts this far (radians) before the front, so its words pop up about a
@@ -35,11 +36,14 @@ const LEAD = 1;
 const DRAG = 1 / 160;
 // cobe draws the sphere across 80% of the canvas, with markers on its surface.
 const SPHERE = 0.8;
-// Bubble placement in pixels: from the dot's center to the bubble's edge (tail included),
-// from the bubble to the card's edges, and from the tail to the bubble's corners.
-const GAP = 13;
-const EDGE = 12;
-const CORNER = 20;
+// Bubble layout in pixels: from the dot's center to the nearest bubbles (tail included),
+// between stacked bubbles, from the bubbles to the edges, and from a tail to a corner.
+const GAP = 12;
+const STACK = 6;
+const EDGE = 6;
+const CORNER = 14;
+// The stack zigzags left and right of the middle by this share of the width.
+const ZIGZAG = 0.04;
 
 type Vec = [number, number, number];
 
@@ -124,9 +128,10 @@ function queue(fn: () => void) {
 /**
  * Dotted globe (cobe, WebGL) that keeps turning and can be dragged sideways. Each
  * time a client's dot turns to the front, the globe slows and the client's words pop
- * up from the dot. Pins that share a dot take turns, one per pass. It starts when it
- * nears the viewport and pauses off screen. With reduced motion it stays still with the
- * first client in front, and the words change every few seconds.
+ * out of the dot as small bubbles, stacked above and below it. Pins that share a dot
+ * take turns, one per pass. It starts when it nears the viewport and pauses off
+ * screen. With reduced motion it stays still with the first client in front, and the
+ * clients take turns every ten seconds.
  *
  * The globe is the largest square that fits the element, centered; size and place the
  * element with `className`. It is decorative, so give the words to screen readers too.
@@ -135,7 +140,7 @@ export function Globe({ pins, className }: { pins: GlobePin[]; className?: strin
   const stageRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const pingRef = useRef<HTMLSpanElement>(null);
-  const bubbleRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const groupRefs = useRef<(HTMLDivElement | null)[]>([]);
   const { resolvedTheme } = useTheme();
   const themeRef = useRef<Theme>("light");
   const redrawRef = useRef<() => void>(() => {});
@@ -149,14 +154,16 @@ export function Globe({ pins, className }: { pins: GlobePin[]; className?: strin
     const stage = stageRef.current;
     const host = hostRef.current;
     const ping = pingRef.current;
-    const bubbles = pins.map((_, i) => bubbleRefs.current[i]);
-    if (!stage || !host || !ping || bubbles.some((b) => !b)) return;
+    const groups = pins.map((_, i) => groupRefs.current[i]);
+    if (!stage || !host || !ping || groups.some((g) => !g)) return;
+    // Each pin's bubbles, in reading order.
+    const wraps = groups.map((g) => Array.from(g!.children) as HTMLElement[]);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const vecs = pins.map((p) => toVec(p.location));
     const stops = toStops(pins, vecs);
     const turn = stops.map(() => 0); // which pin each stop shows next
-    const markers: Marker[] = pins.map((p) => ({ location: p.location, size: 0.07 }));
+    const markers: Marker[] = pins.map((p) => ({ location: p.location, size: 0.06 }));
 
     // The canvas is made here rather than in JSX because cobe wraps it in a div of
     // its own, which React must not try to reconcile.
@@ -186,12 +193,14 @@ export function Globe({ pins, className }: { pins: GlobePin[]; className?: strin
     let stageW = 0;
     let stageH = 0;
     let size = 0;
-    const boxes = bubbles.map(() => ({ w: 0, h: 0 }));
+    const boxes = wraps.map((list) => list.map(() => ({ w: 0, h: 0 })));
 
-    // The stop whose bubble is open, the pin it shows, and the bubble's left edge.
+    // The stop whose bubbles are open, the pin they show, each bubble's left edge, and
+    // the bubbles whose tails point at the dot.
     let openStop = -1;
     let openPin = -1;
-    let bubbleX = 0;
+    let lefts: number[] = [];
+    let tails: number[] = [];
 
     /** 1 when a client faces the viewer, falling to 0 away from the front. */
     const nearFront = (at: number) => {
@@ -200,48 +209,80 @@ export function Globe({ pins, className }: { pins: GlobePin[]; className?: strin
       return near;
     };
 
-    /** Puts the open bubble where its dot crosses the middle: above it, or below it when
-     * the sphere leaves no room above. It stays put while the dot drifts past. */
-    const setBubble = () => {
+    /** Lays out the open bubbles around the point where their dot crosses the middle:
+     * about half stacked above it and the rest below, reading top to bottom. The
+     * bubbles stay put while the dot drifts past; the two next to it point at it. */
+    const layout = () => {
       if (openPin < 0) return;
-      const el = bubbles[openPin]!;
-      const { w, h } = boxes[openPin];
-      const top = (stageH - size) / 2;
-      const y = top + project(vecs[openPin], stops[openStop].front)[1] * size;
-      const below = y - GAP - h < top + size * 0.1;
-      bubbleX = Math.round(clamp((stageW - w) / 2, EDGE, stageW - EDGE - w));
-      el.style.transform = `translate(${bubbleX}px, ${Math.round(below ? y + GAP : y - GAP - h)}px)`;
-      el.toggleAttribute("data-below", below);
+      const sizes = boxes[openPin];
+      const n = sizes.length;
+      const midX = stageW / 2;
+      const y0 = (stageH - size) / 2 + project(vecs[openPin], stops[openStop].front)[1] * size;
+      const tall = (from: number, to: number) =>
+        sizes.slice(from, to).reduce((sum, b, i) => sum + b.h + (i ? STACK : 0), 0);
+      // Room left over when `k` bubbles go above the dot (negative when they overflow).
+      const spare = (k: number) => Math.min(y0 - GAP - EDGE - tall(0, k), stageH - EDGE - y0 - GAP - tall(k, n));
+      const want = Math.ceil(n / 2);
+      const splits = Array.from({ length: n + 1 }, (_, k) => k);
+      const fits = splits.filter((k) => spare(k) >= 0).sort((a, b) => Math.abs(a - want) - Math.abs(b - want));
+      const above = fits[0] ?? splits.reduce((best, k) => (spare(k) > spare(best) ? k : best), want);
+
+      const tops: number[] = [];
+      let y = y0 - GAP;
+      for (let i = above - 1; i >= 0; i--) {
+        y -= sizes[i].h;
+        tops[i] = y;
+        y -= STACK;
+      }
+      y = y0 + GAP;
+      for (let i = above; i < n; i++) {
+        tops[i] = y;
+        y += sizes[i].h + STACK;
+      }
+      lefts = sizes.map(({ w }, i) =>
+        Math.round(clamp(midX + (i % 2 ? 1 : -1) * ZIGZAG * stageW - w / 2, EDGE, stageW - EDGE - w))
+      );
+      tails = [above - 1, above].filter((i) => i >= 0 && i < n);
+      wraps[openPin].forEach((el, i) => {
+        const top = Math.round(tops[i]);
+        el.style.transform = `translate(${lefts[i]}px, ${top}px)`;
+        el.dataset.tail = i === above - 1 ? "down" : i === above ? "up" : "";
+        // Each bubble grows out of the dot.
+        el.style.setProperty("--ox", `${midX - lefts[i]}px`);
+        el.style.setProperty("--oy", `${y0 - top}px`);
+      });
     };
 
-    /** Keeps the ping on the open bubble's dot and the bubble's tail pointing at it. */
+    /** Keeps the ping on the open bubbles' dot and the tails next to it pointing at it. */
     const track = () => {
       if (openPin < 0) return;
       const [fx, fy] = project(vecs[openPin], phi);
       const x = (stageW - size) / 2 + fx * size;
       const y = (stageH - size) / 2 + fy * size;
       ping.style.transform = `translate(${x}px, ${y}px)`;
-      const tail = clamp(x - bubbleX, CORNER, boxes[openPin].w - CORNER);
-      bubbles[openPin]!.style.setProperty("--tail", `${tail}px`);
+      for (const i of tails) {
+        const tail = clamp(x - lefts[i], CORNER, boxes[openPin][i].w - CORNER);
+        wraps[openPin][i].style.setProperty("--tail", `${tail}px`);
+      }
     };
 
-    /** Opens the bubble of a stop (-1 for none). The stop it leaves moves on to its next pin. */
+    /** Opens the bubbles of a stop (-1 for none). The stop it leaves moves on to its next pin. */
     const openAt = (stop: number) => {
       if (stop === openStop) return;
       if (openPin >= 0) {
-        bubbles[openPin]!.removeAttribute("data-open");
+        groups[openPin]!.removeAttribute("data-open");
         turn[openStop] = (turn[openStop] + 1) % stops[openStop].pins.length;
       }
       openStop = stop;
       openPin = stop < 0 ? -1 : stops[stop].pins[turn[stop]];
       ping.toggleAttribute("data-on", openPin >= 0);
       if (openPin < 0) return;
-      setBubble();
+      layout();
       track();
-      bubbles[openPin]!.setAttribute("data-open", "");
+      groups[openPin]!.setAttribute("data-open", "");
     };
 
-    /** Opens the bubble of the stop nearest the front, if one is close enough. */
+    /** Opens the bubbles of the stop nearest the front, if one is close enough. */
     const overlay = () => {
       let stop = -1;
       let best = WINDOW;
@@ -316,7 +357,7 @@ export function Globe({ pins, className }: { pins: GlobePin[]; className?: strin
           const stop = openStop;
           openAt(-1);
           openAt(stop);
-        }, 6000);
+        }, 10_000);
       }
     };
 
@@ -337,15 +378,15 @@ export function Globe({ pins, className }: { pins: GlobePin[]; className?: strin
       stageW = stage.clientWidth;
       stageH = stage.clientHeight;
       size = host.offsetWidth;
-      bubbles.forEach((el, i) => (boxes[i] = { w: el!.offsetWidth, h: el!.offsetHeight }));
+      wraps.forEach((list, p) => list.forEach((el, i) => (boxes[p][i] = { w: el.offsetWidth, h: el.offsetHeight })));
       if (globe && size) globe.update({ width: size, height: size });
-      setBubble();
+      layout();
       track();
     };
     const ro = new ResizeObserver(measure);
     ro.observe(stage);
     ro.observe(host);
-    for (const el of bubbles) ro.observe(el!);
+    for (const el of wraps.flat()) ro.observe(el);
 
     const onDown = (event: PointerEvent) => {
       if (event.pointerType === "mouse" && event.button !== 0) return;
@@ -383,7 +424,7 @@ export function Globe({ pins, className }: { pins: GlobePin[]; className?: strin
       host.removeEventListener("pointerup", onUp);
       host.removeEventListener("pointercancel", onUp);
       redrawRef.current = () => {};
-      for (const el of bubbles) el!.removeAttribute("data-open");
+      for (const el of groups) el!.removeAttribute("data-open");
       ping.removeAttribute("data-on");
       if (globe) {
         globe.destroy();
@@ -404,32 +445,45 @@ export function Globe({ pins, className }: { pins: GlobePin[]; className?: strin
         className="absolute inset-0 m-auto size-[min(100cqw,100cqh)] touch-pan-y select-none [clip-path:circle(45%)] [@media(pointer:fine)]:cursor-grab"
       />
       <span ref={pingRef} className="globe-ping pointer-events-none absolute top-0 left-0" />
-      {pins.map((pin, i) => (
+      {pins.map((pin, p) => (
         <div
-          key={i}
+          key={p}
           ref={(el) => {
-            bubbleRefs.current[i] = el;
+            groupRefs.current[p] = el;
           }}
-          className="pointer-events-none absolute top-0 left-0 w-max max-w-[min(14rem,calc(100%-24px))]"
+          className="pointer-events-none absolute inset-0"
         >
-          <div className="globe-bubble rounded-[14px] bg-ink px-3.5 pt-2.5 pb-3 text-ink-fg shadow-lift">
-            <p className="font-serif text-[15px] leading-[1.25] tracking-[-0.01em]">
-              {`“${pin.quote}”`.split(" ").map((word, w) => (
-                <Fragment key={w}>
-                  {w > 0 && " "}
-                  <span className="globe-word" style={{ "--w": w } as CSSProperties}>
-                    {word}
-                  </span>
-                </Fragment>
-              ))}
-            </p>
-            <p className="mt-1.5 flex items-center gap-1.5 text-[11px] leading-tight text-ink-fg/60">
-              <span className="size-1.5 shrink-0 rounded-full bg-accent" />
-              <span>
-                <span className="font-medium text-ink-fg">{pin.author}</span> · {pin.detail}
-              </span>
-            </p>
-          </div>
+          {pin.lines.map((line, i) => {
+            const last = i === pin.lines.length - 1;
+            const text = `${i === 0 ? "“" : ""}${line}${last ? "”" : ""}`;
+            return (
+              <div key={i} className="absolute top-0 left-0 w-max max-w-[min(16rem,calc(100%-12px))]">
+                <div
+                  className="globe-bubble rounded-[10px] bg-ink px-2.5 py-[5px] text-ink-fg shadow-lift"
+                  style={{ "--d": i } as CSSProperties}
+                >
+                  <p className="text-[10.5px] leading-[1.4]">
+                    {text.split(" ").map((word, w) => (
+                      <Fragment key={w}>
+                        {w > 0 && " "}
+                        <span className="globe-word" style={{ "--w": w } as CSSProperties}>
+                          {word}
+                        </span>
+                      </Fragment>
+                    ))}
+                  </p>
+                  {last && (
+                    <p className="mt-0.5 flex items-center gap-1.5 text-[10px] leading-[1.4] text-ink-fg/60">
+                      <span className="size-1.5 shrink-0 rounded-full bg-accent" />
+                      <span>
+                        <span className="font-medium text-ink-fg">{pin.author}</span> · {pin.detail}
+                      </span>
+                    </p>
+                  )}
+                </div>
+              </div>
+            );
+          })}
         </div>
       ))}
     </div>

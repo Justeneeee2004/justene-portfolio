@@ -54,14 +54,14 @@ export default function OverviewPage() {
   ];
   const totalSkills = skillCategories.reduce((n, c) => n + c.skills.length, 0);
 
-  // Client words for the globe: the last sentence of each testimonial, kept word for word,
+  // Client words for the globe: each testimonial word for word, one bubble per sentence,
   // at the client's city. Testimonials without a location get no dot.
   const proof = work.find((w) => w.slug === "octopulse");
   const testimonials = proof?.testimonials ?? [];
   const pins: GlobePin[] = testimonials.flatMap(({ quote, author, business, location }) => {
-    const line = quote.match(/[^.!?]+[.!?]\s*$/)?.[0].trim();
+    const lines = quote.match(/[^.!?]+[.!?]+/g)?.map((line) => line.trim()) ?? [];
     const city = business.slice(business.lastIndexOf(",") + 1).trim();
-    return location && line ? [{ location, quote: line, author, detail: city }] : [];
+    return location && lines.length ? [{ location, lines, author, detail: city }] : [];
   });
 
   return (
@@ -149,21 +149,18 @@ export default function OverviewPage() {
             </dl>
           </section>
 
-          {proof && pins.length > 0 && (
+          {pins.length > 0 && (
             <section
               aria-labelledby="client-words"
-              className="rise relative isolate flex min-h-[21rem] flex-col overflow-hidden rounded-[22px] bg-surface p-6 shadow-card ring-1 ring-border sm:p-8 md:min-h-[18rem] xl:min-h-[18.5rem] xl:flex-1 xl:p-6 2xl:p-8"
+              className="rise relative min-h-[21rem] md:min-h-[18rem] xl:min-h-[18.5rem] xl:flex-1"
               style={rise(3)}
             >
-              {/* A full globe that keeps turning. Each time a client's dot comes to the
-                  front, their words pop up from it, one client per pass. */}
+              {/* Just the globe, no card. It keeps turning, and each time a client's dot
+                  comes to the front their words pop up from it, one client per pass. */}
+              <h2 id="client-words" className="sr-only">
+                Client words
+              </h2>
               <Globe pins={pins} className="absolute inset-0" />
-              <div className="relative flex items-center justify-between gap-3">
-                <h2 id="client-words" className="eyebrow">
-                  Client words
-                </h2>
-                <SeeAll href={`/work/${proof.slug}`} label="See project" />
-              </div>
               <ul className="sr-only">
                 {testimonials.map((t) => (
                   <li key={t.author}>
