@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Justene Selgas — Junior Full-Stack Developer & Claude AI Specialist";
+export const alt = "Justene Selgas — Software and Automation Systems Developer & Claude AI Specialist";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -26,8 +26,11 @@ export default async function og() {
         <h1 style={{ fontSize: 96, lineHeight: 1.05, margin: "16px 0", fontWeight: 500 }}>
           Justene Selgas
         </h1>
-        <p style={{ fontSize: 36, color: "#6B5A47", maxWidth: 900 }}>
-          Full-Stack Dev · n8n Integrations · Claude AI Specialist
+        <p style={{ fontSize: 36, color: "#6B5A47", maxWidth: 900, margin: 0 }}>
+          Software and Automation Systems Developer
+        </p>
+        <p style={{ fontSize: 36, color: "#6B5A47", maxWidth: 900, margin: "8px 0 0" }}>
+          n8n Integrations · Claude AI Specialist
         </p>
       </div>
     ),

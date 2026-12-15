@@ -12,7 +12,7 @@ import {
 export const profile = {
   name: "Justene Selgas",
   firstName: "Justene",
-  role: "Junior Full-Stack Developer",
+  role: "Software and Automation Systems Developer",
   specialty: "n8n & Claude AI Specialist",
   pitch: "I build AI agents, n8n automations and web apps that take repetitive work off your team.",
   location: "Davao City, Philippines",

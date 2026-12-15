@@ -70,7 +70,8 @@ export default function OverviewPage() {
           <p className="eyebrow">Portfolio</p>
           <p className="mt-1 font-serif text-[2rem] leading-[1.05] tracking-[-0.02em] text-fg">{profile.name}</p>
           <p className="mt-1 text-[13px] text-fg-muted">
-            {profile.role} · {profile.specialty}
+            <span className="block">{profile.role}</span>
+            <span className="block">{profile.specialty}</span>
           </p>
         </PortraitCover>
       </section>
@@ -95,7 +96,7 @@ export default function OverviewPage() {
               <em className="text-accent-ink">repetitive work</em> off your team.
             </h1>
             <p className="mt-5 max-w-[56ch] text-[15px] text-fg-muted text-pretty">
-              {profile.role} and {profile.specialty}. I ship workflows, agents and Next.js apps to production.
+              {profile.role}, {profile.specialty}. I ship workflows, agents and Next.js apps to production.
             </p>
           </div>
           <div className="relative flex flex-wrap items-center gap-3">

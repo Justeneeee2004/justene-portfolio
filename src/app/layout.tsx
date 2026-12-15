@@ -26,11 +26,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL),
   title: {
-    default: "Justene Selgas — Junior Full-Stack Developer & Claude AI Specialist",
+    default: "Justene Selgas — Software and Automation Systems Developer & Claude AI Specialist",
     template: "%s · Justene Selgas",
   },
   description:
-    "Junior Full-Stack Developer, n8n Integrations Specialist, and Claude AI Specialist based in Davao City, Philippines. Building Claude-powered AI agents, n8n automations, and modern full-stack apps with Next.js + React.",
+    "Software and Automation Systems Developer, n8n Integrations Specialist, and Claude AI Specialist based in Davao City, Philippines. Building Claude-powered AI agents, n8n automations, and modern full-stack apps with Next.js + React.",
   keywords: [
     "Claude Code",
     "AI Specialist",
@@ -51,13 +51,13 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: env.NEXT_PUBLIC_SITE_URL,
     siteName: "Justene Selgas",
-    title: "Justene Selgas — Junior Full-Stack Developer & Claude AI Specialist",
+    title: "Justene Selgas — Software and Automation Systems Developer & Claude AI Specialist",
     description:
-      "Junior Full-Stack Developer, n8n Integrations Specialist, and Claude AI Specialist based in Davao City, Philippines.",
+      "Software and Automation Systems Developer, n8n Integrations Specialist, and Claude AI Specialist based in Davao City, Philippines.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Justene Selgas — Full-Stack Dev & Claude AI Specialist",
+    title: "Justene Selgas — Software and Automation Systems Developer & Claude AI Specialist",
     description:
       "Building Claude-powered AI agents, n8n automations, and Next.js apps from Davao City.",
   },
