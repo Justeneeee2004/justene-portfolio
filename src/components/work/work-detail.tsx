@@ -1,182 +1,224 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Chip } from "@/components/ui/chip";
-import { Button } from "@/components/ui/button";
+import { ButtonIcon, buttonVariants } from "@/components/ui/button";
 import { Panel } from "@/components/ui/panel";
 import { GalleryTabs } from "@/components/work/gallery-tabs";
 import type { WorkDetail as WorkDetailType } from "@/lib/data/work";
+import { rise } from "@/lib/utils";
 
 export function WorkDetail({ work }: { work: WorkDetailType }) {
-  const meta = [
-    work.type === "web" ? "Web app" : "Automation",
-    String(work.year),
-    work.nodes ? `${work.nodes} nodes` : null,
-    work.status ?? null,
-  ].filter(Boolean);
+  const facts = [
+    { label: "Type", value: work.type === "web" ? "Web app" : "Automation" },
+    { label: "Year", value: String(work.year) },
+    work.nodes ? { label: "Workflow", value: `${work.nodes} nodes` } : null,
+    work.status ? { label: "Status", value: work.status } : null,
+    work.role ? { label: "Role", value: work.role } : null,
+  ].filter((f): f is { label: string; value: string } => f !== null);
+
+  const extraScreens = work.images.filter((src) => src !== work.thumbnail);
+  const hasGallery = !!work.imageGroups?.length;
+  const claudeTools = work.claudeCode
+    ? [
+        ...(work.claudeCode.agents ?? []),
+        ...(work.claudeCode.skills ?? []),
+        ...(work.claudeCode.mcps ?? []),
+        ...(work.claudeCode.hooks ?? []),
+      ]
+    : [];
 
   return (
     <article>
       <Link
         href="/work"
-        className="group mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-fg-muted hover:text-accent"
+        className="rise group mb-8 inline-flex h-9 items-center gap-2 rounded-full bg-surface pr-4 pl-3 text-[13px] font-medium text-fg-muted shadow-card ring-1 ring-border transition-colors hover:text-fg"
       >
-        <ArrowLeft size={14} aria-hidden="true" className="transition-transform group-hover:-translate-x-0.5" />
+        <ArrowLeft
+          size={14}
+          strokeWidth={1.75}
+          aria-hidden="true"
+          className="transition-transform duration-300 ease-out-expo group-hover:-translate-x-0.5"
+        />
         All work
       </Link>
 
-      <header className="mb-6">
-        <p className="font-mono text-[11px] uppercase tracking-wider text-fg-subtle">{meta.join(" · ")}</p>
-        <h1 className="mt-2 font-serif text-3xl font-medium tracking-tight text-fg text-balance sm:text-4xl">
+      <header className="rise mb-8 max-w-[62rem] lg:mb-10" style={rise(1)}>
+        <p className="eyebrow">
+          {work.type === "web" ? "Web app" : "Automation"} · {work.year}
+        </p>
+        <h1 className="mt-3 font-serif text-[clamp(2.1rem,4vw,3.6rem)] leading-[1.03] font-normal tracking-[-0.03em] text-fg text-balance">
           {work.title}
         </h1>
-        <p className="mt-3 max-w-2xl text-lg text-fg-muted text-pretty">{work.shortDescription}</p>
-        {(work.role || work.liveUrl) && (
-          <div className="mt-4 flex flex-wrap items-center gap-3">
-            {work.role && <Chip variant="accent">{work.role}</Chip>}
-            {work.liveUrl && (
-              <Button size="sm" asChild>
-                <a href={work.liveUrl} target="_blank" rel="noopener noreferrer">
-                  Visit live site
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </a>
-              </Button>
-            )}
-          </div>
+        <p className="mt-4 max-w-[60ch] text-[17px] leading-relaxed text-fg-muted text-pretty">
+          {work.shortDescription}
+        </p>
+        {work.liveUrl && (
+          <a
+            href={work.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonVariants({ className: "mt-6 pr-1.5 pl-5" })}
+          >
+            Visit live site
+            <ButtonIcon>
+              <ArrowUpRight size={15} strokeWidth={1.75} />
+            </ButtonIcon>
+          </a>
         )}
       </header>
 
-      {/* The gallery already starts with the main screenshot, so only show it on its own when there is no gallery. */}
-      {work.thumbnail && !work.imageGroups?.length && (
-        <div className="relative mb-4 aspect-[16/9] overflow-hidden rounded-2xl border border-border bg-bg-muted">
-          <Image
-            src={work.thumbnail}
-            alt={`${work.title} main screenshot`}
-            fill
-            sizes="(min-width: 1024px) 960px, 100vw"
-            className="object-cover object-top"
-            priority
-          />
+      <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-12 xl:gap-5">
+        <div className="space-y-4 xl:col-span-8 xl:space-y-5">
+          {/* Projects with a gallery show their screens further down; projects with no images skip straight to results. */}
+          {!hasGallery && work.thumbnail && (
+            <div className="rise rounded-[22px] bg-surface p-2 shadow-card ring-1 ring-border" style={rise(2)}>
+              <div className="relative aspect-[16/9] overflow-hidden rounded-[16px] bg-bg-muted ring-1 ring-border">
+                <Image
+                  src={work.thumbnail}
+                  alt={`${work.title} main screenshot`}
+                  fill
+                  sizes="(min-width: 1280px) 60vw, 100vw"
+                  className="object-cover object-top"
+                  priority
+                />
+              </div>
+            </div>
+          )}
+
+          <Panel label="Results" index={3}>
+            <ol className="divide-y divide-border">
+              {work.results.map((r, i) => (
+                <li key={r} className="flex gap-4 py-3.5 first:pt-0 last:pb-0">
+                  <span className="pt-1 font-mono text-[11px] text-accent-ink tabular-nums">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="font-serif text-[1.15rem] leading-snug tracking-[-0.01em] text-fg text-pretty">
+                    {r}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </Panel>
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:gap-5">
+            <Panel label="Problem" index={4}>
+              <p className="text-[15px] text-fg-muted text-pretty">{work.problem}</p>
+            </Panel>
+            <Panel label="Solution" index={5}>
+              <p className="text-[15px] text-fg-muted text-pretty">{work.solution}</p>
+            </Panel>
+          </div>
+
+          {work.agents && work.agents.length > 0 && (
+            <Panel label="Agents" index={6}>
+              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {work.agents.map((a) => (
+                  <li key={a.name} className="rounded-2xl bg-bg p-4 ring-1 ring-border">
+                    <p className="font-serif text-[1.05rem] text-fg">{a.name}</p>
+                    <p className="eyebrow mt-1 text-accent-ink">{a.role}</p>
+                    <p className="mt-2 text-[13.5px] text-fg-muted">{a.description}</p>
+                  </li>
+                ))}
+              </ul>
+            </Panel>
+          )}
+
+          {hasGallery ? (
+            <div className="rise" style={rise(7)}>
+              <GalleryTabs groups={work.imageGroups!} workTitle={work.title} />
+            </div>
+          ) : (
+            extraScreens.length > 0 && (
+              <Panel label="Screens" index={7}>
+                <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {extraScreens.map((src, i) => (
+                    <li key={src}>
+                      <a
+                        href={src}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group relative block aspect-[16/10] overflow-hidden rounded-[14px] bg-bg-muted ring-1 ring-border"
+                      >
+                        <Image
+                          src={src}
+                          alt={`${work.title} screenshot ${i + 2}`}
+                          fill
+                          sizes="(min-width: 1280px) 30vw, (min-width: 640px) 45vw, 100vw"
+                          className="object-cover object-top transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]"
+                        />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </Panel>
+            )
+          )}
+
+          {work.testimonials && work.testimonials.length > 0 && (
+            <Panel label="What users say" index={8}>
+              <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                {work.testimonials.map((t) => (
+                  <li key={t.author}>
+                    <figure className="flex h-full flex-col justify-between rounded-2xl bg-bg p-5 ring-1 ring-border">
+                      <blockquote className="font-serif text-[1.05rem] leading-relaxed text-fg text-pretty">
+                        &ldquo;{t.quote}&rdquo;
+                      </blockquote>
+                      <figcaption className="mt-4 text-[13px]">
+                        <span className="font-medium text-fg">{t.author}</span>
+                        <span className="text-fg-subtle">
+                          {" "}
+                          · {t.role}, {t.business}
+                        </span>
+                      </figcaption>
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+            </Panel>
+          )}
         </div>
-      )}
 
-      <Panel title="Results" className="mb-4 border-l-4 border-l-accent">
-        <ul className="space-y-2">
-          {work.results.map((r) => (
-            <li key={r} className="flex gap-2.5 text-fg">
-              <CheckCircle2 size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-accent" />
-              <span className="text-pretty">{r}</span>
-            </li>
-          ))}
-        </ul>
-      </Panel>
+        <aside className="space-y-4 xl:sticky xl:top-10 xl:col-span-4 xl:space-y-5">
+          <Panel label="Project" index={3}>
+            <dl className="divide-y divide-border text-[14px]">
+              {facts.map((f) => (
+                <div key={f.label} className="flex items-start justify-between gap-6 py-2.5 first:pt-0 last:pb-0">
+                  <dt className="shrink-0 text-fg-muted">{f.label}</dt>
+                  <dd className="text-right text-fg">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </Panel>
 
-      <div className="mb-4 grid gap-4 lg:grid-cols-2">
-        <Panel title="Problem">
-          <p className="text-fg-muted text-pretty">{work.problem}</p>
-        </Panel>
-        <Panel title="Solution">
-          <p className="text-fg-muted text-pretty">{work.solution}</p>
-        </Panel>
-      </div>
-
-      {work.agents && work.agents.length > 0 && (
-        <Panel title="Agents" className="mb-4">
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {work.agents.map((a) => (
-              <li key={a.name} className="rounded-xl bg-bg-muted p-4">
-                <p className="font-medium text-fg">{a.name}</p>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-accent">{a.role}</p>
-                <p className="mt-1.5 text-sm text-fg-muted">{a.description}</p>
-              </li>
-            ))}
-          </ul>
-        </Panel>
-      )}
-
-      <div className="mb-4 grid gap-4 lg:grid-cols-2">
-        <Panel title="Stack">
-          <ul className="flex flex-wrap gap-1.5">
-            {work.techStack.map((t) => (
-              <li key={t}>
-                <Chip>{t}</Chip>
-              </li>
-            ))}
-          </ul>
-        </Panel>
-
-        {work.claudeCode && (
-          <Panel title="Built with Claude Code">
-            <p className="text-sm text-fg-muted text-pretty">{work.claudeCode.summary}</p>
-            <ul className="mt-3 flex flex-wrap gap-1.5">
-              {[
-                ...(work.claudeCode.agents ?? []),
-                ...(work.claudeCode.skills ?? []),
-                ...(work.claudeCode.mcps ?? []),
-                ...(work.claudeCode.hooks ?? []),
-              ].map((t) => (
+          <Panel label="Stack" index={4}>
+            <ul className="flex flex-wrap gap-1.5">
+              {work.techStack.map((t) => (
                 <li key={t}>
-                  <Chip variant="accent" className="font-mono">
-                    {t}
-                  </Chip>
+                  <Chip>{t}</Chip>
                 </li>
               ))}
             </ul>
           </Panel>
-        )}
+
+          {work.claudeCode && (
+            <Panel label="Built with Claude Code" index={5}>
+              <p className="text-[14px] text-fg-muted text-pretty">{work.claudeCode.summary}</p>
+              {claudeTools.length > 0 && (
+                <ul className="mt-4 flex flex-wrap gap-1.5">
+                  {claudeTools.map((t) => (
+                    <li key={t}>
+                      <Chip variant="accent" className="font-mono text-[11px] leading-none">
+                        {t}
+                      </Chip>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Panel>
+          )}
+        </aside>
       </div>
-
-      {work.imageGroups && work.imageGroups.length > 0 ? (
-        <div className="mb-4">
-          <GalleryTabs groups={work.imageGroups} workTitle={work.title} />
-        </div>
-      ) : (
-        work.images.filter((src) => src !== work.thumbnail).length > 0 && (
-          <Panel title="Screens" className="mb-4">
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {work.images.filter((src) => src !== work.thumbnail).map((src, i) => (
-                <li key={src}>
-                  <a
-                    href={src}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="relative block aspect-[16/10] overflow-hidden rounded-lg border border-border bg-bg-muted"
-                  >
-                    <Image
-                      src={src}
-                      alt={`${work.title} screenshot ${i + 2}`}
-                      fill
-                      sizes="(min-width: 640px) 45vw, 100vw"
-                      className="object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
-                    />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </Panel>
-        )
-      )}
-
-      {work.testimonials && work.testimonials.length > 0 && (
-        <Panel title="What users say">
-          <ul className="grid gap-3 md:grid-cols-2">
-            {work.testimonials.map((t) => (
-              <li key={t.author}>
-                <figure className="h-full rounded-xl bg-bg-muted p-4">
-                  <blockquote className="text-fg text-pretty">&ldquo;{t.quote}&rdquo;</blockquote>
-                  <figcaption className="mt-3 text-sm">
-                    <span className="font-medium text-fg">{t.author}</span>
-                    <span className="text-fg-subtle">
-                      {" "}
-                      · {t.role}, {t.business}
-                    </span>
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
-        </Panel>
-      )}
     </article>
   );
 }

@@ -13,7 +13,12 @@ export const metadata: Metadata = {
 export default function WorkPage() {
   return (
     <>
-      <PageHeader title="Work" description="AI agents, automations and web apps I designed, built and shipped." />
+      <PageHeader
+        href="/work"
+        eyebrow="Selected projects"
+        title="Work"
+        description="AI agents, automations and web apps I designed, built and shipped."
+      />
       <WorkBrowser items={work.map(toSummary)} />
     </>
   );

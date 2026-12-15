@@ -1,22 +1,24 @@
 import { SidebarContent } from "./sidebar-content";
 import { MobileNav } from "./mobile-nav";
 
-/** Dashboard frame: fixed sidebar on desktop, top bar with burger menu on smaller screens. */
+/** Dashboard frame: sticky sidebar on desktop, top bar with a menu drawer on smaller screens. */
 export function AppShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="w-full min-h-dvh lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
-      <aside className="sticky top-0 hidden h-dvh border-r border-border bg-bg-elevated lg:block">
+    <div className="min-h-dvh w-full lg:grid lg:grid-cols-[18.5rem_minmax(0,1fr)]">
+      <aside className="sticky top-0 hidden h-dvh border-r border-border bg-surface lg:block">
         <SidebarContent />
       </aside>
 
       <div className="flex min-h-dvh min-w-0 flex-col">
         <MobileNav />
-        <main id="main" tabIndex={-1} className="flex-1 px-4 py-8 focus:outline-none sm:px-6 lg:px-12 lg:py-12">
-          <div className="mx-auto w-full max-w-5xl">{children}</div>
+        <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
+          <div className="mx-auto w-full max-w-[1680px] px-5 py-8 sm:px-8 lg:px-10 lg:py-10 2xl:px-14">
+            {children}
+          </div>
         </main>
-        <footer className="border-t border-border px-4 py-5 sm:px-6 lg:px-12">
-          <div className="mx-auto flex max-w-5xl flex-wrap justify-between gap-2 text-xs text-fg-subtle">
-            <p>© {new Date().getFullYear()} Justene Selgas</p>
+        <footer className="border-t border-border">
+          <div className="mx-auto flex w-full max-w-[1680px] flex-wrap items-center justify-between gap-2 px-5 py-5 text-[12px] text-fg-subtle sm:px-8 lg:px-10 2xl:px-14">
+            <p>© {new Date().getFullYear()} Justene Selgas · Davao City, Philippines</p>
             <p>Built with Next.js and Claude Code</p>
           </div>
         </footer>

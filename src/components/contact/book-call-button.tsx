@@ -1,7 +1,9 @@
 "use client";
 
-import { Calendar } from "lucide-react";
-import { Button, type ButtonProps } from "@/components/ui/button";
+import { ArrowUpRight } from "lucide-react";
+import { Button, ButtonIcon, type ButtonProps } from "@/components/ui/button";
+import { profile } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 declare global {
   interface Window {
@@ -11,20 +13,22 @@ declare global {
   }
 }
 
+/** Opens the Calendly booking popup. Loads Calendly's script on first click. */
 export function BookCallButton({
   className,
-  size = "md",
+  variant = "primary",
+  label = "Book a call",
 }: {
   className?: string;
-  size?: ButtonProps["size"];
+  variant?: ButtonProps["variant"];
+  label?: string;
 }) {
   function open() {
-    const url = "https://calendly.com/justeneselgas2004/30min";
+    const url = profile.calendly;
     if (window.Calendly?.initPopupWidget) {
       window.Calendly.initPopupWidget({ url });
       return;
     }
-    // First click — load script then open
     const link = document.createElement("link");
     link.rel = "stylesheet";
     link.href = "https://assets.calendly.com/assets/external/widget.css";
@@ -33,16 +37,16 @@ export function BookCallButton({
     const script = document.createElement("script");
     script.src = "https://assets.calendly.com/assets/external/widget.js";
     script.async = true;
-    script.onload = () => {
-      window.Calendly?.initPopupWidget({ url });
-    };
+    script.onload = () => window.Calendly?.initPopupWidget({ url });
     document.body.appendChild(script);
   }
 
   return (
-    <Button onClick={open} size={size} className={className}>
-      <Calendar size={16} aria-hidden="true" />
-      Book a call
+    <Button onClick={open} variant={variant} className={cn("pr-1.5 pl-5", className)}>
+      {label}
+      <ButtonIcon>
+        <ArrowUpRight size={15} strokeWidth={1.75} />
+      </ButtonIcon>
     </Button>
   );
 }

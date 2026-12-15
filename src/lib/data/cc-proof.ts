@@ -31,7 +31,7 @@ export const ccProof: CCProofItem[] = [
       "code-quality-gatekeeper · sonnet: pre-commit quality gate",
     ],
     link: {
-      label: "See toolkit repo →",
+      label: "See toolkit repo",
       url: "https://github.com/justeneselgas114-lab/claude-code-toolkit",
     },
   },
@@ -80,7 +80,7 @@ export const ccProof: CCProofItem[] = [
       "Gmail + Google Calendar MCPs: registered for client workflows",
     ],
     link: {
-      label: "See full skills + MCP inventory →",
+      label: "See full skills + MCP inventory",
       url: "https://github.com/justeneselgas114-lab/claude-code-toolkit/blob/main/skills/README.md",
     },
   },

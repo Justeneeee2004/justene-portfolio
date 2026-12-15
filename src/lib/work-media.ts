@@ -22,6 +22,7 @@ export function toSummary(w: WorkDetail): WorkSummary {
     shortDescription: w.shortDescription,
     thumbnail: publicFileExists(w.thumbnail) ? w.thumbnail : null,
     tags: w.tags,
+    result: w.results[0] ?? null,
   };
 }
 

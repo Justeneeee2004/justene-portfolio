@@ -19,14 +19,15 @@ export function ThemeToggle() {
     <Button
       variant="ghost"
       size="icon"
+      className="h-8 w-8 ring-1 ring-border"
       aria-label="Toggle theme"
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
       suppressHydrationWarning
     >
       {mounted ? (
-        theme === "dark" ? <Sun size={18} /> : <Moon size={18} />
+        theme === "dark" ? <Sun size={15} strokeWidth={1.75} /> : <Moon size={15} strokeWidth={1.75} />
       ) : (
-        <Sun size={18} />
+        <Sun size={15} strokeWidth={1.75} />
       )}
     </Button>
   );

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { BrandIcon } from "@/components/ui/brand-icon";
-import { PageHeader } from "@/components/ui/panel";
+import { ButtonIcon, buttonVariants } from "@/components/ui/button";
+import { Bullet, PageHeader } from "@/components/ui/panel";
 import { ccProof } from "@/lib/data/cc-proof";
+import { rise } from "@/lib/utils";
 
 const TOOLKIT_REPO = "https://github.com/justeneselgas114-lab/claude-code-toolkit";
 
@@ -18,46 +18,55 @@ export default function ToolkitPage() {
   return (
     <>
       <PageHeader
-        title="Claude Code toolkit"
+        href="/toolkit"
+        eyebrow="Claude Code"
+        title="Toolkit"
         description="Real screenshots from my own Claude Code setup."
       >
-        <Button variant="outline" size="sm" asChild>
-          <a href={TOOLKIT_REPO} target="_blank" rel="noopener noreferrer">
-            <BrandIcon name="github" size={14} alt="" className="dark:invert" />
-            View on GitHub
-          </a>
-        </Button>
+        <a
+          href={TOOLKIT_REPO}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={buttonVariants({ variant: "outline", className: "pr-1.5 pl-5" })}
+        >
+          View on GitHub
+          <ButtonIcon>
+            <ArrowUpRight size={15} strokeWidth={1.75} />
+          </ButtonIcon>
+        </a>
       </PageHeader>
 
-      <ul className="grid gap-4 lg:grid-cols-2">
-        {ccProof.map((item) => (
+      <ul className="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:gap-5 min-[1800px]:grid-cols-3">
+        {ccProof.map((item, i) => (
           <li
             key={item.slug}
-            className="flex flex-col overflow-hidden rounded-2xl border border-border bg-bg-elevated"
+            className="rise flex flex-col rounded-[22px] bg-surface p-2 shadow-card ring-1 ring-border"
+            style={rise(i + 1)}
           >
-            <div className="border-b border-border bg-[#141413]">
+            <figure className="overflow-hidden rounded-[16px] bg-[#141413] ring-1 ring-border">
+              <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-2.5">
+                {[0, 1, 2].map((d) => (
+                  <span key={d} className="h-2 w-2 rounded-full bg-white/15" aria-hidden="true" />
+                ))}
+                <code className="ml-3 font-mono text-[11px] text-white/55">{item.command}</code>
+              </div>
               <Image
                 src={item.image}
                 alt={`${item.title}: output of ${item.command}`}
                 width={item.imageWidth}
                 height={item.imageHeight}
-                sizes="(min-width: 1024px) 480px, 100vw"
+                sizes="(min-width: 1800px) 30vw, (min-width: 1024px) 45vw, 100vw"
                 className="h-auto w-full"
               />
-            </div>
-            <div className="flex flex-1 flex-col p-5">
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 className="font-serif text-lg font-medium text-fg">{item.title}</h2>
-                <code className="rounded-md bg-bg-muted px-2 py-0.5 font-mono text-xs text-accent">
-                  {item.command}
-                </code>
-              </div>
-              <p className="mt-2 text-sm text-fg-muted text-pretty">{item.description}</p>
+            </figure>
+            <div className="flex flex-1 flex-col px-4 pt-5 pb-4">
+              <h2 className="font-serif text-[1.3rem] leading-snug tracking-[-0.015em] text-fg">{item.title}</h2>
+              <p className="mt-2 text-[14px] text-fg-muted text-pretty">{item.description}</p>
               {item.highlights.length > 0 && (
-                <ul className="mt-3 space-y-1">
+                <ul className="mt-4 space-y-1.5">
                   {item.highlights.map((h) => (
-                    <li key={h} className="flex gap-2.5 text-sm text-fg-muted">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                    <li key={h} className="flex gap-3 text-[13.5px] text-fg">
+                      <Bullet />
                       {h}
                     </li>
                   ))}
@@ -68,10 +77,15 @@ export default function ToolkitPage() {
                   href={item.link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-medium text-accent hover:text-accent-hover"
+                  className="group mt-auto inline-flex items-center gap-1 pt-5 text-[13px] font-medium text-fg-muted transition-colors hover:text-fg"
                 >
                   {item.link.label}
-                  <ArrowUpRight size={14} aria-hidden="true" />
+                  <ArrowUpRight
+                    size={14}
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                    className="transition-transform duration-300 ease-out-expo group-hover:-translate-y-px group-hover:translate-x-px"
+                  />
                 </a>
               )}
             </div>

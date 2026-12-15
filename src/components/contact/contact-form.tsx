@@ -1,9 +1,9 @@
 "use client";
 
 import { useActionState } from "react";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { submitContact, type ContactState } from "@/app/actions/contact";
-import { Button } from "@/components/ui/button";
+import { Button, ButtonIcon } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const initial: ContactState | null = null;
@@ -13,12 +13,10 @@ export function ContactForm() {
 
   if (state?.ok) {
     return (
-      <div className="rounded-2xl border border-border bg-bg-elevated p-8 text-center">
-        <CheckCircle2 size={36} className="mx-auto text-accent mb-3" />
-        <h3 className="font-serif text-2xl text-fg font-medium mb-2">Thank you!</h3>
-        <p className="font-sans text-base text-fg-muted">
-          I&apos;ll get back to you within 24 hours.
-        </p>
+      <div role="status" className="rounded-2xl bg-bg p-8 text-center ring-1 ring-border">
+        <CheckCircle2 size={32} strokeWidth={1.5} className="mx-auto mb-3 text-accent" aria-hidden="true" />
+        <h3 className="mb-1.5 font-serif text-2xl tracking-[-0.015em] text-fg">Message sent</h3>
+        <p className="text-[15px] text-fg-muted">I&apos;ll reply within 24 hours.</p>
       </div>
     );
   }
@@ -27,25 +25,15 @@ export function ContactForm() {
 
   return (
     <form action={formAction} className="space-y-4">
-      <Field
-        label="Name"
-        name="name"
-        type="text"
-        required
-        error={errors.name?.[0]}
-      />
-      <Field
-        label="Email"
-        name="email"
-        type="email"
-        required
-        error={errors.email?.[0]}
-      />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <Field label="Name" name="name" type="text" required error={errors.name?.[0]} />
+        <Field label="Email" name="email" type="email" required error={errors.email?.[0]} />
+      </div>
       <Field
         label="Mobile number"
         name="phone"
         type="tel"
-        placeholder="09638296973 or +639638296973"
+        placeholder="Include country code, e.g. +63"
         required
         error={errors.phone?.[0]}
       />
@@ -67,13 +55,15 @@ export function ContactForm() {
         className="absolute -left-[9999px]"
       />
       {state?.ok === false && state.error && !state.fieldErrors && (
-        <p className="text-sm text-red-700 bg-red-50 dark:bg-red-950/40 dark:text-red-300 rounded-lg px-3 py-2">
+        <p role="alert" className="rounded-xl bg-red-50 px-4 py-2.5 text-sm text-red-700 ring-1 ring-red-200 dark:bg-red-950/40 dark:text-red-300 dark:ring-red-900">
           {state.error}
         </p>
       )}
-      <Button type="submit" size="lg" disabled={pending} className="w-full sm:w-auto">
-        {pending ? "Sending..." : "Send Message"}
-        <ArrowRight size={16} />
+      <Button type="submit" disabled={pending} className="w-full justify-between pr-1.5 pl-5 sm:w-auto">
+        {pending ? "Sending…" : "Send message"}
+        <ButtonIcon>
+          <ArrowUpRight size={15} strokeWidth={1.75} />
+        </ButtonIcon>
       </Button>
     </form>
   );
@@ -94,7 +84,7 @@ function Field({ label, name, type = "text", rows, required, error, placeholder,
   const Input = as === "textarea" ? "textarea" : "input";
   return (
     <label className="block">
-      <span className="block font-sans text-sm font-medium text-fg mb-1.5">
+      <span className="mb-2 block text-[13px] font-medium text-fg">
         {label}
         {required && <span className="text-accent ml-0.5">*</span>}
       </span>
@@ -105,12 +95,12 @@ function Field({ label, name, type = "text", rows, required, error, placeholder,
         required={required}
         placeholder={placeholder}
         className={cn(
-          "w-full bg-bg-elevated border rounded-lg px-3 py-2.5 font-sans text-base text-fg placeholder-fg-subtle",
-          "focus:outline-none focus:ring-2 focus:ring-ring focus:border-accent",
-          error ? "border-red-500" : "border-border"
+          "w-full rounded-xl bg-bg px-4 py-3 text-[15px] text-fg ring-1 placeholder:text-fg-subtle",
+          "transition-[box-shadow,background-color] duration-300 ease-out-expo focus:bg-surface focus:outline-none focus:ring-2 focus:ring-ring",
+          error ? "ring-red-500" : "ring-border"
         )}
       />
-      {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
+      {error && <p className="mt-1.5 text-xs text-red-600 dark:text-red-400">{error}</p>}
     </label>
   );
 }
