@@ -12,9 +12,8 @@ export interface Article {
 }
 
 /**
- * Curated reading list of real, published articles from reputable sources
- * (HBR, McKinsey, BCG, MIT Sloan, Anthropic) on how businesses grow with AI.
- * All URLs verified live as of May 2026.
+ * Curated reading list: real articles from HBR, McKinsey, BCG, MIT Sloan
+ * and Anthropic on how businesses grow with AI. URLs verified live May 2026.
  */
 export const articles: Article[] = [
   {
@@ -26,9 +25,9 @@ export const articles: Article[] = [
     date: "Sep 30, 2025",
     category: "Strategy",
     summary:
-      "BCG's annual AI study finds that companies that scale AI deeply across the business grow revenue 2x faster and cut costs 40% more than companies still piloting. The 5% \"future-built\" leaders are the ones systematically integrating AI into core workflows.",
+      "BCG finds companies that scale AI across the business grow revenue 2x faster and cut costs 40% more than those still piloting.",
     takeaway:
-      "Pilot projects don't move the needle. Revenue lift comes from embedding AI in the operations layer — exactly where n8n, Claude agents, and GoHighLevel sit.",
+      "Pilots don't move revenue. AI built into daily operations does.",
     featured: true,
   },
   {
@@ -40,9 +39,9 @@ export const articles: Article[] = [
     date: "Mar 2026",
     category: "Strategy",
     summary:
-      "HBR analysis of corporate AI spend ($37B in 2025, doubling in 2026) breaks down the seven leading indicators of which companies actually capture ROI — including outcome clarity, workflow integration, and change management.",
+      "HBR looks at $37B of 2025 corporate AI spend and names seven factors behind real ROI, including workflow integration.",
     takeaway:
-      "Spending on AI ≠ growing with AI. Returns belong to teams that redesign the workflow first, then bolt the model on.",
+      "Returns go to teams that redesign the workflow first, then add the model.",
     featured: true,
   },
   {
@@ -54,9 +53,9 @@ export const articles: Article[] = [
     date: "Oct 2025",
     category: "Agentic AI",
     summary:
-      "Practical framework for designing AI agents that actually finish work end-to-end — covering tool-use, memory, evaluation harnesses, and the human-in-the-loop boundaries that keep agents safe in production.",
+      "A practical framework for agents that finish real work: tool use, memory, evaluation, and where humans stay in the loop.",
     takeaway:
-      "An agent isn't just a chatbot with extra steps. The Octopulse platform was built around exactly this design discipline.",
+      "An agent is not a chatbot with extra steps. Octopulse follows this design discipline.",
   },
   {
     slug: "mckinsey-state-of-ai-2025",
@@ -67,7 +66,7 @@ export const articles: Article[] = [
     date: "2025",
     category: "Strategy",
     summary:
-      "McKinsey's flagship annual AI report. 88% of companies have deployed AI somewhere — but only the small fraction with deep workflow integration are seeing meaningful bottom-line impact. Includes adoption benchmarks by function and industry.",
+      "McKinsey's annual AI report. 88% of companies use AI somewhere, but only the few with deep workflow integration see bottom-line impact.",
     takeaway:
       "Adoption is no longer the moat. Operationalization is.",
     featured: true,
@@ -81,7 +80,7 @@ export const articles: Article[] = [
     date: "2025",
     category: "Agentic AI",
     summary:
-      "Why 23% of organizations are already scaling agentic AI and another 39% are experimenting. Lays out the org-design and governance changes needed before agents can actually take on whole functions.",
+      "23% of organizations already scale agentic AI and 39% are experimenting. McKinsey covers the org and governance changes agents need first.",
     takeaway:
       "Agents work best when given a real job, not a feature flag.",
   },
@@ -94,9 +93,9 @@ export const articles: Article[] = [
     date: "2025",
     category: "Agentic AI",
     summary:
-      "Agentic AI deployed in marketing and sales boosted outreach volume 25× and more than doubled click-through rates vs human-only processes — when given access to the right tools and grounded in customer data.",
+      "In marketing and sales, agentic AI with tools and customer data raised outreach volume 25× and more than doubled click-through rates.",
     takeaway:
-      "This is the exact pattern Octopulse uses for FB-ad inquiries: agents fed by grounded data outperform manual reps at scale.",
+      "Octopulse uses this pattern: grounded agents beat manual reps at scale.",
     featured: true,
   },
   {
@@ -108,9 +107,9 @@ export const articles: Article[] = [
     date: "2025",
     category: "Customer Experience",
     summary:
-      "Case study: enterprise reaches 80% of customer requests automated, redeploys 50% of agent capacity to higher-value work, lifts CSAT to 4.8/5. Roadmap for moving from chatbot to true autonomous CX.",
+      "One enterprise automated 80% of customer requests, moved 50% of agent capacity to higher-value work, and raised CSAT to 4.8/5.",
     takeaway:
-      "The bar is no longer \"can the bot answer\" — it's \"can the bot finish the job.\"",
+      "The bar moved from \"can the bot answer?\" to \"can it finish the job?\"",
   },
   {
     slug: "mit-sloan-agentic-ai-explained",
@@ -121,9 +120,9 @@ export const articles: Article[] = [
     date: "2025",
     category: "Agentic AI",
     summary:
-      "Plain-English primer on what makes an AI \"agentic\" — planning, tool-use, observation, adjustment, repetition. Useful baseline article to share with non-technical stakeholders before pitching automation.",
+      "A plain-English primer on what makes AI agentic: planning, tool use, observing, adjusting, repeating. Good to share with non-technical stakeholders.",
     takeaway:
-      "If your client says \"I want a chatbot,\" send them this first. Then pitch them an agent.",
+      "If a client asks for a chatbot, send this first. Then pitch an agent.",
   },
   {
     slug: "anthropic-building-effective-agents",
@@ -134,9 +133,9 @@ export const articles: Article[] = [
     date: "2024",
     category: "Implementation",
     summary:
-      "Anthropic's official engineering guide to building agents — when to use simple prompt chains vs full agentic loops, how to design tools, when to keep humans in the loop. The reference document for shipping production agents on Claude.",
+      "Anthropic's guide to building agents: prompt chains versus agentic loops, tool design, and when to keep humans in the loop.",
     takeaway:
-      "Most \"agent\" projects should start as a prompt chain. This article is why I don't over-engineer.",
+      "Most \"agent\" projects should start as a prompt chain. It's why I don't over-engineer.",
     featured: true,
   },
   {
@@ -148,9 +147,9 @@ export const articles: Article[] = [
     date: "2025",
     category: "Productivity",
     summary:
-      "Anthropic's empirical study of real Claude conversations: tasks that take humans ~90 minutes get done ~80% faster with Claude. Projects 1.8% annual US labor productivity growth from current-gen models alone.",
+      "Real Claude conversations show tasks of ~90 minutes finished ~80% faster. Anthropic projects 1.8% annual US labor productivity growth from current models.",
     takeaway:
-      "When a client asks \"how much faster, really?\" — point them here. The answer is measured, not marketing.",
+      "When a client asks \"how much faster?\", send this. It's measured, not marketing.",
   },
   {
     slug: "anthropic-transforming-work",
@@ -161,7 +160,7 @@ export const articles: Article[] = [
     date: "2025",
     category: "Productivity",
     summary:
-      "Anthropic employees self-report using Claude in 60% of their work for a 50% productivity boost — 2-3× the prior year. Honest internal look at where AI helps most and where humans are still essential.",
+      "Anthropic staff report using Claude in 60% of their work for a 50% productivity boost, 2-3× the prior year.",
     takeaway:
       "The team building Claude uses Claude this much. That's the proof point.",
   },

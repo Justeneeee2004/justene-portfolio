@@ -1,7 +1,7 @@
 "use client";
 
 import { Calendar } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button, type ButtonProps } from "@/components/ui/button";
 
 declare global {
   interface Window {
@@ -11,7 +11,13 @@ declare global {
   }
 }
 
-export function BookCallButton() {
+export function BookCallButton({
+  className,
+  size = "md",
+}: {
+  className?: string;
+  size?: ButtonProps["size"];
+}) {
   function open() {
     const url = "https://calendly.com/justeneselgas2004/30min";
     if (window.Calendly?.initPopupWidget) {
@@ -34,9 +40,9 @@ export function BookCallButton() {
   }
 
   return (
-    <Button onClick={open} size="lg" className="w-full">
-      <Calendar size={16} />
-      Book a Call
+    <Button onClick={open} size={size} className={className}>
+      <Calendar size={16} aria-hidden="true" />
+      Book a call
     </Button>
   );
 }

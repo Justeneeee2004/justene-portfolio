@@ -7,12 +7,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   return [
     { url: base, lastModified: now, changeFrequency: "monthly", priority: 1 },
-    {
-      url: `${base}/articles`,
+    ...["/work", "/experience", "/skills", "/toolkit", "/articles", "/contact"].map((path) => ({
+      url: `${base}${path}`,
       lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     ...work.map((w) => ({
       url: `${base}/work/${w.slug}`,
       lastModified: now,

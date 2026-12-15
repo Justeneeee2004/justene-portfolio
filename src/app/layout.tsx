@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Fraunces, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/site/theme-provider";
-import { LoadingScreen } from "@/components/site/loading-screen";
-import { QuickFAQ } from "@/components/faq/quick-faq";
 import { env } from "@/lib/env";
 import "./globals.css";
 
@@ -76,11 +74,13 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col bg-bg text-fg" suppressHydrationWarning>
-        <ThemeProvider>
-          <LoadingScreen />
-          {children}
-          <QuickFAQ />
-        </ThemeProvider>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:text-bg"
+        >
+          Skip to content
+        </a>
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );

@@ -43,12 +43,12 @@ export function GalleryTabs({
           <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-accent-soft/40 border border-accent/20">
             <Images size={16} className="text-accent" />
           </span>
-          <h2 className="font-serif text-2xl lg:text-3xl text-fg font-medium">
+          <h2 className="font-serif text-xl text-fg font-medium">
             Gallery
           </h2>
         </div>
 
-        <div ref={ref} className="relative">
+        <div ref={ref} className="relative w-full sm:w-auto">
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
@@ -58,7 +58,7 @@ export function GalleryTabs({
               "group inline-flex items-center gap-3 pl-4 pr-3 py-2.5 rounded-xl",
               "border-2 border-accent shadow-sm",
               "transition-all duration-200",
-              "min-w-[260px] sm:min-w-[340px]",
+              "w-full max-w-full sm:w-auto sm:min-w-[340px]",
               open
                 ? "bg-accent text-bg shadow-md"
                 : "bg-bg hover:bg-accent hover:text-bg hover:shadow-md"
@@ -109,7 +109,7 @@ export function GalleryTabs({
             <div
               role="listbox"
               className={cn(
-                "absolute right-0 top-full mt-2 z-20 w-[320px] sm:w-[400px]",
+                "absolute inset-x-0 top-full mt-2 z-20 sm:left-auto sm:w-[400px]",
                 "origin-top-right rounded-xl border border-border bg-bg",
                 "shadow-2xl shadow-black/20 overflow-hidden",
                 "transition-all duration-150"

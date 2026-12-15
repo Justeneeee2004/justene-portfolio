@@ -24,12 +24,11 @@ export const experience: ExperienceRole[] = [
     start: "May 2024",
     end: "Feb 2026",
     summary:
-      "Strategic partner to the CEO of a digital networking platform. Owned the GoHighLevel + n8n automation layer that powered lead intake, customer success, and executive ops — optimizing workflows by 95% and freeing leadership to focus on growth.",
+      "Strategic partner to the CEO of a digital networking platform. Owned GoHighLevel + n8n automation for lead intake, customer success, and ops.",
     highlights: [
-      "Designed automated lead intake + customer success pipelines in GoHighLevel — sub-account snapshots, pipelines, triggers, and webhook bridges into n8n",
-      "Cut manual admin load by ~95% by replacing repetitive ops with always-on workflows",
-      "Co-developed go-to-market strategies; led cross-functional teams to quarterly KPIs",
-      "Acted as primary liaison with investors and key partners — kept project alignment tight across 3+ stakeholder groups",
+      "Cut manual admin work by ~95% with always-on workflows",
+      "Built GoHighLevel lead intake and customer success pipelines, bridged into n8n by webhook",
+      "Co-developed go-to-market strategy and led cross-functional teams to quarterly KPIs",
     ],
     stack: [
       "GoHighLevel (GHL)",
@@ -50,12 +49,11 @@ export const experience: ExperienceRole[] = [
     start: "Feb 2024",
     end: "Jan 2026",
     summary:
-      "Designed and shipped CRM automation systems for coaches and agencies — full GoHighLevel buildouts (pipelines, websites, funnels) wired into reporting dashboards and SOPs the client teams could actually run themselves.",
+      "Built GoHighLevel CRM automation for coaches and agencies, from pipelines and funnels to reporting dashboards and SOPs.",
     highlights: [
-      "Built end-to-end GoHighLevel systems for a diverse roster of coaches and agencies — pipelines, opportunity stages, calendar booking, and funnel sites",
-      "Increased client sales by 10% through tighter lead-to-close automation",
-      "Authored SOPs + reporting dashboards so clients adopted the systems without ongoing hand-holding",
-      "Bridged GHL with external tools (Sheets, email, SMS) via webhooks and custom workflow logic",
+      "Increased client sales by 10% with tighter lead-to-close automation",
+      "Wrote SOPs and dashboards so clients ran the systems without hand-holding",
+      "Connected GHL to Sheets, email, and SMS through webhooks and custom logic",
     ],
     stack: [
       "GoHighLevel (GHL)",
