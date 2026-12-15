@@ -2,8 +2,9 @@ import type { WorkType } from "@/lib/data/work";
 import { cn } from "@/lib/utils";
 
 // Drawn cover for projects without a screenshot: a small workflow graph for
-// automations, a page wireframe for web apps. The layout is seeded from the slug,
-// so each project gets its own drawing and it never changes between builds.
+// automations, a page wireframe for web apps, a terminal for dev tools. The layout
+// is seeded from the slug, so each project gets its own drawing and it never
+// changes between builds.
 
 function hash(text: string) {
   let h = 2166136261;
@@ -152,6 +153,71 @@ function PageDrawing({ slug }: { slug: string }) {
   );
 }
 
+function TerminalDrawing({ slug }: { slug: string }) {
+  const rand = seeded(hash(slug));
+  // Commands start at the prompt; output lines are indented and fainter.
+  const rows = Array.from({ length: 5 }, (_, i) => {
+    const command = i === 0 || rand() > 0.55;
+    return { command, width: command ? 22 + rand() * 34 : 30 + rand() * 44 };
+  });
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet" className="h-full w-full" aria-hidden="true">
+      <rect
+        x={30}
+        y={14}
+        width={100}
+        height={72}
+        rx={5}
+        fill="var(--surface)"
+        stroke="var(--border-strong)"
+        strokeWidth={1}
+        vectorEffect="non-scaling-stroke"
+      />
+      <line
+        x1={30}
+        y1={24}
+        x2={130}
+        y2={24}
+        stroke="var(--border-strong)"
+        strokeWidth={1}
+        vectorEffect="non-scaling-stroke"
+      />
+      {[0, 1, 2].map((d) => (
+        <circle key={d} cx={36 + d * 4.5} cy={19} r={1.2} fill="var(--fg-subtle)" />
+      ))}
+      {rows.map((r, i) => {
+        const y = 32.5 + i * 8.5;
+        return (
+          <g key={i}>
+            {r.command && (
+              <path
+                d={`M38,${y - 2} l2.4,2 l-2.4,2`}
+                fill="none"
+                stroke="var(--accent)"
+                strokeWidth={1}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                vectorEffect="non-scaling-stroke"
+              />
+            )}
+            <rect
+              x={r.command ? 44 : 47}
+              y={y - 1.1}
+              width={r.width}
+              height={2.2}
+              rx={1.1}
+              fill="var(--fg-subtle)"
+              fillOpacity={r.command ? 0.7 : 0.4}
+            />
+          </g>
+        );
+      })}
+      <path d="M38,74.5 l2.4,2 l-2.4,2" fill="none" stroke="var(--accent)" strokeWidth={1} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+      <rect x={44} y={73.6} width={3.4} height={5.8} rx={0.6} fill="var(--accent)" fillOpacity={0.85} />
+    </svg>
+  );
+}
+
 /**
  * With `result`, the cover leads with the project's headline result in large type
  * and the drawing sits faintly behind it. Without it, the drawing fills the cover.
@@ -167,14 +233,23 @@ export function ProjectCover({
   result?: string | null;
   className?: string;
 }) {
-  const drawing = type === "web" ? <PageDrawing slug={slug} /> : <WorkflowDrawing slug={slug} />;
+  const drawing =
+    type === "web" ? (
+      <PageDrawing slug={slug} />
+    ) : type === "tool" ? (
+      <TerminalDrawing slug={slug} />
+    ) : (
+      <WorkflowDrawing slug={slug} />
+    );
   return (
     <div
       className={cn(
         "@container relative h-full w-full overflow-hidden",
         type === "web"
           ? "bg-[color-mix(in_srgb,#7c8a6a_10%,var(--bg-muted))]"
-          : "bg-[color-mix(in_srgb,var(--accent)_8%,var(--bg-muted))]",
+          : type === "tool"
+            ? "bg-[color-mix(in_srgb,var(--fg)_6%,var(--bg-muted))]"
+            : "bg-[color-mix(in_srgb,var(--accent)_8%,var(--bg-muted))]",
         className
       )}
     >

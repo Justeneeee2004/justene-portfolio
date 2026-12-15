@@ -6,12 +6,12 @@ import { ButtonIcon, buttonVariants } from "@/components/ui/button";
 import { Panel } from "@/components/ui/panel";
 import { Magnetic } from "@/components/ui/magnetic";
 import { GalleryTabs } from "@/components/work/gallery-tabs";
-import type { WorkDetail as WorkDetailType } from "@/lib/data/work";
+import { workTypeLabel, type WorkDetail as WorkDetailType } from "@/lib/data/work";
 import { rise } from "@/lib/utils";
 
 export function WorkDetail({ work }: { work: WorkDetailType }) {
   const facts = [
-    { label: "Type", value: work.type === "web" ? "Web app" : "Automation" },
+    { label: "Type", value: workTypeLabel[work.type] },
     { label: "Year", value: String(work.year) },
     work.nodes ? { label: "Workflow", value: `${work.nodes} nodes` } : null,
     work.status ? { label: "Status", value: work.status } : null,
@@ -46,7 +46,7 @@ export function WorkDetail({ work }: { work: WorkDetailType }) {
 
       <header className="rise mb-8 max-w-[62rem] lg:mb-10" style={rise(1)}>
         <p className="eyebrow">
-          {work.type === "web" ? "Web app" : "Automation"} · {work.year}
+          {workTypeLabel[work.type]} · {work.year}
         </p>
         <h1 className="mt-3 font-serif text-[clamp(2.1rem,4vw,3.6rem)] leading-[1.03] font-normal tracking-[-0.03em] text-fg text-balance">
           {work.title}
@@ -54,20 +54,42 @@ export function WorkDetail({ work }: { work: WorkDetailType }) {
         <p className="mt-4 max-w-[60ch] text-[17px] leading-relaxed text-fg-muted text-pretty">
           {work.shortDescription}
         </p>
-        {work.liveUrl && (
-          <Magnetic className="mt-6">
-            <a
-              href={work.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonVariants({ className: "pr-1.5 pl-5" })}
-            >
-              Visit live site
-              <ButtonIcon>
-                <ArrowUpRight size={15} strokeWidth={1.75} />
-              </ButtonIcon>
-            </a>
-          </Magnetic>
+        {(work.liveUrl || work.repoUrl) && (
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            {work.liveUrl && (
+              <Magnetic>
+                <a
+                  href={work.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={buttonVariants({ className: "pr-1.5 pl-5" })}
+                >
+                  Visit live site
+                  <ButtonIcon>
+                    <ArrowUpRight size={15} strokeWidth={1.75} />
+                  </ButtonIcon>
+                </a>
+              </Magnetic>
+            )}
+            {work.repoUrl && (
+              <Magnetic>
+                <a
+                  href={work.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={buttonVariants({
+                    variant: work.liveUrl ? "outline" : "primary",
+                    className: "pr-1.5 pl-5",
+                  })}
+                >
+                  View source
+                  <ButtonIcon>
+                    <ArrowUpRight size={15} strokeWidth={1.75} />
+                  </ButtonIcon>
+                </a>
+              </Magnetic>
+            )}
+          </div>
         )}
       </header>
 

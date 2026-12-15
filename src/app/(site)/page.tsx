@@ -12,7 +12,7 @@ import { LocalTime } from "@/components/shell/local-time";
 import { WorkCard } from "@/components/work/work-card";
 import { toSummary } from "@/lib/work-media";
 import { profile } from "@/lib/site";
-import { work } from "@/lib/data/work";
+import { getFeaturedWork, work } from "@/lib/data/work";
 import { experience } from "@/lib/data/experience";
 import { skillCategories } from "@/lib/data/skills";
 import { cn, rise } from "@/lib/utils";
@@ -28,7 +28,7 @@ function yearsOfExperience() {
 const featureSpans = ["xl:col-span-7", "xl:col-span-5", "xl:col-span-5", "xl:col-span-7"];
 
 export default function OverviewPage() {
-  const featured = work.filter((w) => w.featured).slice(0, 4);
+  const featured = getFeaturedWork().slice(0, 4);
   const current = experience[0];
   const coreStack = [
     ...skillCategories[0].skills.slice(0, 4),

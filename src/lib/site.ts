@@ -31,7 +31,7 @@ export interface SocialLink {
 }
 
 export const socials: SocialLink[] = [
-  { label: "GitHub", href: "https://github.com/justeneselgas114-lab", icon: "github" },
+  { label: "GitHub", href: "https://github.com/Justeneeee2004", icon: "github" },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/justene-selgas-152052377/?skipRedirect=true",

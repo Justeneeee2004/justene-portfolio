@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowSwap } from "@/components/ui/arrow-swap";
-import type { WorkDetail } from "@/lib/data/work";
+import { workTypeLabel, type WorkDetail } from "@/lib/data/work";
 import { ProjectCover } from "./project-cover";
 import { cn } from "@/lib/utils";
 
@@ -58,7 +58,7 @@ export function WorkCard({
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <p className="eyebrow">
-              {work.type === "web" ? "Web app" : "Automation"} · {work.year}
+              {workTypeLabel[work.type]} · {work.year}
             </p>
             <h3 className="mt-1.5 font-serif text-[1.3rem] leading-[1.2] tracking-[-0.015em] text-fg text-balance">
               {work.title}

@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { getWorkBySlug } from "@/lib/data/work";
+import { getWorkBySlug, workTypeLabel } from "@/lib/data/work";
 
 export const runtime = "edge";
 export const alt = "Project case study";
@@ -26,7 +26,7 @@ export default async function og({ params }: { params: Promise<{ slug: string }>
         }}
       >
         <p style={{ fontSize: 22, color: "#8B5A2B", textTransform: "uppercase", letterSpacing: 4 }}>
-          {item?.type === "automation" ? "Automation" : "Web"} · Justene Selgas
+          {item ? workTypeLabel[item.type] : "Project"} · Justene Selgas
         </p>
         <h1 style={{ fontSize: 64, lineHeight: 1.1, margin: "20px 0", fontWeight: 500, maxWidth: 1000 }}>
           {title}

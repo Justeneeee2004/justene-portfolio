@@ -8,6 +8,7 @@ const filters = [
   { key: "all", label: "All" },
   { key: "automation", label: "Automations" },
   { key: "web", label: "Web apps" },
+  { key: "tool", label: "Dev tools" },
 ] as const;
 
 type FilterKey = (typeof filters)[number]["key"];
@@ -21,7 +22,7 @@ export function WorkBrowser({ items }: { items: WorkSummary[] }) {
       <div
         role="group"
         aria-label="Filter projects"
-        className="rise mb-6 inline-flex rounded-full bg-surface p-1 shadow-card ring-1 ring-border"
+        className="rise mb-6 inline-flex max-w-full overflow-x-auto rounded-full bg-surface p-1 shadow-card ring-1 ring-border [scrollbar-width:none]"
         style={rise(1)}
       >
         {filters.map((f) => {
@@ -34,12 +35,17 @@ export function WorkBrowser({ items }: { items: WorkSummary[] }) {
               aria-pressed={active}
               onClick={() => setFilter(f.key)}
               className={cn(
-                "inline-flex h-9 items-center gap-2 rounded-full px-4 text-[13px] font-medium transition-[background-color,color] duration-300 ease-out-expo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                "inline-flex h-9 shrink-0 items-center gap-2 rounded-full px-3 text-[13px] font-medium sm:px-4 transition-[background-color,color] duration-300 ease-out-expo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 active ? "bg-ink text-ink-fg" : "text-fg-muted hover:text-fg"
               )}
             >
               {f.label}
-              <span className={cn("font-mono text-[10.5px] tabular-nums", active ? "text-ink-fg/60" : "text-fg-subtle")}>
+              <span
+                className={cn(
+                  "hidden font-mono text-[10.5px] tabular-nums sm:inline",
+                  active ? "text-ink-fg/60" : "text-fg-subtle"
+                )}
+              >
                 {count}
               </span>
             </button>
