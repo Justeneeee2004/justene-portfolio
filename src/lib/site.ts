@@ -1,6 +1,7 @@
 import {
   LayoutDashboard,
   FolderKanban,
+  Clapperboard,
   Briefcase,
   Layers,
   TerminalSquare,
@@ -50,6 +51,7 @@ export interface NavItem {
 export const nav: NavItem[] = [
   { label: "Overview", href: "/", icon: LayoutDashboard },
   { label: "Work", href: "/work", icon: FolderKanban },
+  { label: "Videos", href: "/videos", icon: Clapperboard },
   { label: "Experience", href: "/experience", icon: Briefcase },
   { label: "Skills", href: "/skills", icon: Layers },
   { label: "Toolkit", href: "/toolkit", icon: TerminalSquare },

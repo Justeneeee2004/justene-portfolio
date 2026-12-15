@@ -17,6 +17,8 @@ export function SmoothScroll() {
       allowNestedScroll: true,
       // Clicking a link mid-glide must not carry the old momentum into the new page.
       stopInertiaOnNavigate: true,
+      // While a dialog locks the page (Radix marks <body>), the wheel must not move the page behind it.
+      virtualScroll: () => !document.body.hasAttribute("data-scroll-locked"),
     });
     return () => lenis.destroy();
   }, []);
