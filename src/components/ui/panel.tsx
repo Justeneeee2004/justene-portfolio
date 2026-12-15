@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowSwap } from "@/components/ui/arrow-swap";
 import { nav } from "@/lib/site";
 import { cn, rise } from "@/lib/utils";
 
@@ -87,13 +87,8 @@ export function SeeAll({ href, label }: { href: string; label: string }) {
       href={href}
       className="group inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-fg-muted transition-colors hover:text-fg"
     >
-      {label}
-      <ArrowUpRight
-        size={14}
-        strokeWidth={1.75}
-        aria-hidden="true"
-        className="transition-transform duration-300 ease-out-expo group-hover:-translate-y-px group-hover:translate-x-px"
-      />
+      <span className="link-draw">{label}</span>
+      <ArrowSwap size={14} />
     </Link>
   );
 }

@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Chip } from "@/components/ui/chip";
 import { ButtonIcon, buttonVariants } from "@/components/ui/button";
 import { Panel } from "@/components/ui/panel";
+import { Magnetic } from "@/components/ui/magnetic";
 import { GalleryTabs } from "@/components/work/gallery-tabs";
 import type { WorkDetail as WorkDetailType } from "@/lib/data/work";
 import { rise } from "@/lib/utils";
@@ -54,17 +55,19 @@ export function WorkDetail({ work }: { work: WorkDetailType }) {
           {work.shortDescription}
         </p>
         {work.liveUrl && (
-          <a
-            href={work.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={buttonVariants({ className: "mt-6 pr-1.5 pl-5" })}
-          >
-            Visit live site
-            <ButtonIcon>
-              <ArrowUpRight size={15} strokeWidth={1.75} />
-            </ButtonIcon>
-          </a>
+          <Magnetic className="mt-6">
+            <a
+              href={work.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonVariants({ className: "pr-1.5 pl-5" })}
+            >
+              Visit live site
+              <ButtonIcon>
+                <ArrowUpRight size={15} strokeWidth={1.75} />
+              </ButtonIcon>
+            </a>
+          </Magnetic>
         )}
       </header>
 
@@ -80,7 +83,8 @@ export function WorkDetail({ work }: { work: WorkDetailType }) {
                   fill
                   sizes="(min-width: 1280px) 60vw, 100vw"
                   className="object-cover object-top"
-                  priority
+                  loading="eager"
+                  fetchPriority="high"
                 />
               </div>
             </div>

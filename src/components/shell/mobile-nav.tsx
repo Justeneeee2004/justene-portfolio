@@ -59,7 +59,7 @@ export function MobileNav() {
                   <X size={16} strokeWidth={1.75} aria-hidden="true" />
                 </button>
               </Dialog.Close>
-              <SidebarContent onNavigate={() => setOpen(false)} />
+              <SidebarContent id="drawer" onNavigate={() => setOpen(false)} />
             </Dialog.Content>
           </Dialog.Portal>
         </Dialog.Root>

@@ -44,20 +44,49 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 );
 Button.displayName = "Button";
 
+const iconExit = {
+  "up-right": "group-hover:translate-x-[180%] group-hover:-translate-y-[180%]",
+  down: "group-hover:translate-y-[180%]",
+};
+const iconEnter = {
+  "up-right": "-translate-x-[180%] translate-y-[180%]",
+  down: "-translate-y-[180%]",
+};
+
 /**
- * Round icon well that sits flush inside the end of a pill button.
- * Moves slightly on hover. Give the button `pr-1.5` so the well hugs the edge.
+ * Round icon well that sits flush inside the end of a pill button. On hover the icon
+ * slides out and a copy slides in from the opposite side. Give the button `pr-1.5`
+ * so the well hugs the edge.
  */
-export function ButtonIcon({ children, className }: { children: React.ReactNode; className?: string }) {
+export function ButtonIcon({
+  children,
+  className,
+  direction = "up-right",
+}: {
+  children: React.ReactNode;
+  className?: string;
+  /** Which way the icon travels: diagonal for links, down for downloads. */
+  direction?: keyof typeof iconExit;
+}) {
   return (
     <span
       aria-hidden="true"
       className={cn(
-        "-mr-0.5 ml-1 inline-flex h-8 w-8 items-center justify-center rounded-full bg-current/15 transition-transform duration-300 ease-out-expo group-hover:-translate-y-px group-hover:translate-x-0.5",
+        "relative -mr-0.5 ml-1 inline-flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-current/15 transition-transform duration-500 ease-out-expo group-hover:scale-[1.08]",
         className
       )}
     >
-      {children}
+      <span className={cn("inline-flex transition-transform duration-500 ease-out-expo", iconExit[direction])}>
+        {children}
+      </span>
+      <span
+        className={cn(
+          "absolute inset-0 inline-flex items-center justify-center transition-transform duration-500 ease-out-expo group-hover:translate-x-0 group-hover:translate-y-0",
+          iconEnter[direction]
+        )}
+      >
+        {children}
+      </span>
     </span>
   );
 }

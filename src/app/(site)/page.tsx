@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowSwap } from "@/components/ui/arrow-swap";
+import { Magnetic } from "@/components/ui/magnetic";
 import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
 import { Panel, SeeAll } from "@/components/ui/panel";
@@ -63,7 +64,7 @@ export default function OverviewPage() {
         className="rise overflow-hidden rounded-[22px] bg-surface shadow-card ring-1 ring-border lg:hidden"
         style={rise(0)}
       >
-        <PortraitCover className="h-[23rem] sm:h-[28rem]" priority sizes="100vw">
+        <PortraitCover className="h-[23rem] sm:h-[28rem]" eager sizes="(min-width: 1024px) 1px, 100vw">
           <p className="eyebrow">Portfolio</p>
           <p className="mt-1 font-serif text-[2rem] leading-[1.05] tracking-[-0.02em] text-fg">{profile.name}</p>
           <p className="mt-1 text-[13px] text-fg-muted">
@@ -88,7 +89,7 @@ export default function OverviewPage() {
               Overview
             </p>
             <h1 className="mt-5 max-w-[18ch] font-serif text-[clamp(2.3rem,4.4vw,4.1rem)] leading-[1.02] font-normal tracking-[-0.03em] text-fg text-balance">
-              I build AI agents and automations that take{" "}
+              I build AI agents and automation systems that take{" "}
               <em className="text-accent-ink">repetitive work</em> off your team.
             </h1>
             <p className="mt-5 max-w-[56ch] text-[15px] text-fg-muted text-pretty">
@@ -97,9 +98,11 @@ export default function OverviewPage() {
           </div>
           <div className="relative flex flex-wrap items-center gap-3">
             <BookCallButton />
-            <Button variant="outline" asChild>
-              <Link href="/work">View work</Link>
-            </Button>
+            <Magnetic>
+              <Button variant="outline" asChild>
+                <Link href="/work">View work</Link>
+              </Button>
+            </Magnetic>
           </div>
         </section>
 
@@ -202,7 +205,6 @@ export default function OverviewPage() {
               <WorkCard
                 work={toSummary(w)}
                 fill
-                priority={i < 2}
                 sizes="(min-width: 1280px) 50vw, (min-width: 768px) 45vw, 100vw"
               />
             </li>
@@ -270,18 +272,15 @@ export default function OverviewPage() {
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <BookCallButton variant="accent" />
-            <Link
-              href="/contact"
-              className="group inline-flex h-11 items-center gap-1.5 rounded-full px-4 text-sm font-medium text-feature-fg/80 ring-1 ring-feature-fg/20 transition-colors hover:text-feature-fg hover:ring-feature-fg/40"
-            >
-              Send a message
-              <ArrowUpRight
-                size={15}
-                strokeWidth={1.75}
-                aria-hidden="true"
-                className="transition-transform duration-300 ease-out-expo group-hover:-translate-y-px group-hover:translate-x-px"
-              />
-            </Link>
+            <Magnetic>
+              <Link
+                href="/contact"
+                className="group inline-flex h-11 items-center gap-1.5 rounded-full px-4 text-sm font-medium text-feature-fg/80 ring-1 ring-feature-fg/20 transition-[color,box-shadow,background-color] duration-300 hover:bg-feature-fg/5 hover:text-feature-fg hover:ring-feature-fg/40"
+              >
+                Send a message
+                <ArrowSwap size={15} />
+              </Link>
+            </Magnetic>
           </div>
         </div>
       </section>

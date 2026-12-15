@@ -50,7 +50,7 @@ export function WorkBrowser({ items }: { items: WorkSummary[] }) {
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 xl:gap-5 min-[1800px]:grid-cols-4">
         {shown.map((w, i) => (
           <li key={w.slug} className="rise" style={rise(i + 2)}>
-            <WorkCard work={w} priority={i < 3} />
+            <WorkCard work={w} eager={i < 3} />
           </li>
         ))}
       </ul>

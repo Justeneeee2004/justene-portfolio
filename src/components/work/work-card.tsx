@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowSwap } from "@/components/ui/arrow-swap";
 import type { WorkDetail } from "@/lib/data/work";
 import { ProjectCover } from "./project-cover";
 import { cn } from "@/lib/utils";
@@ -18,19 +18,21 @@ export type WorkSummary = Pick<WorkDetail, "slug" | "title" | "type" | "year" | 
  */
 export function WorkCard({
   work,
-  priority,
+  eager,
   fill,
   sizes = "(min-width: 1800px) 25vw, (min-width: 1280px) 30vw, (min-width: 640px) 45vw, 100vw",
 }: {
   work: WorkSummary;
-  priority?: boolean;
+  /** Load at once: for cards in the first screen of a page. */
+  eager?: boolean;
   fill?: boolean;
   sizes?: string;
 }) {
   return (
     <Link
       href={`/work/${work.slug}`}
-      className="group flex h-full flex-col rounded-[22px] bg-surface p-2 shadow-card ring-1 ring-border transition-[transform,box-shadow] duration-500 ease-out-expo hover:-translate-y-1 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:translate-y-0"
+      data-spotlight
+      className="group relative flex h-full flex-col rounded-[22px] bg-surface p-2 shadow-card ring-1 ring-border transition-[transform,box-shadow] duration-500 ease-out-expo hover:-translate-y-1 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:translate-y-0"
     >
       <div
         className={cn(
@@ -44,8 +46,8 @@ export function WorkCard({
             alt={`${work.title} screenshot`}
             fill
             sizes={sizes}
-            priority={priority}
-            className="object-cover object-top transition-transform duration-700 ease-out-expo group-hover:scale-[1.035]"
+            loading={eager ? "eager" : "lazy"}
+            className="object-cover object-top transition-transform duration-[1200ms] ease-out-expo group-hover:scale-[1.045]"
           />
         ) : (
           <ProjectCover slug={work.slug} type={work.type} result={work.result} />
@@ -66,11 +68,7 @@ export function WorkCard({
             aria-hidden="true"
             className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-fg-muted ring-1 ring-border transition-[background-color,color,box-shadow] duration-500 ease-out-expo group-hover:bg-ink group-hover:text-ink-fg group-hover:ring-ink"
           >
-            <ArrowUpRight
-              size={16}
-              strokeWidth={1.75}
-              className="transition-transform duration-500 ease-out-expo group-hover:rotate-45"
-            />
+            <ArrowSwap size={15} />
           </span>
         </div>
         <p className="mt-2 line-clamp-2 text-[14px] leading-relaxed text-fg-muted">{work.shortDescription}</p>

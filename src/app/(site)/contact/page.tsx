@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
+import { ArrowSwap } from "@/components/ui/arrow-swap";
 import { BrandIcon } from "@/components/ui/brand-icon";
 import { PageHeader, Panel } from "@/components/ui/panel";
 import { BookCallButton } from "@/components/contact/book-call-button";
@@ -75,12 +76,7 @@ export default function ContactPage() {
                       )}
                     </span>
                     <span className="min-w-0 flex-1 truncate">{d.label}</span>
-                    <ArrowUpRight
-                      size={14}
-                      strokeWidth={1.75}
-                      aria-hidden="true"
-                      className="text-fg-subtle transition-transform duration-300 ease-out-expo group-hover:-translate-y-px group-hover:translate-x-px group-hover:text-fg"
-                    />
+                    <ArrowSwap size={14} className="text-fg-subtle transition-colors group-hover:text-fg" />
                   </a>
                 </li>
               ))}

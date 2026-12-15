@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { submitContact, type ContactState } from "@/app/actions/contact";
 import { Button, ButtonIcon } from "@/components/ui/button";
+import { Magnetic } from "@/components/ui/magnetic";
 import { cn } from "@/lib/utils";
 
 const initial: ContactState | null = null;
@@ -59,12 +60,14 @@ export function ContactForm() {
           {state.error}
         </p>
       )}
-      <Button type="submit" disabled={pending} className="w-full justify-between pr-1.5 pl-5 sm:w-auto">
-        {pending ? "Sending…" : "Send message"}
-        <ButtonIcon>
-          <ArrowUpRight size={15} strokeWidth={1.75} />
-        </ButtonIcon>
-      </Button>
+      <Magnetic className="w-full sm:w-auto">
+        <Button type="submit" disabled={pending} className="w-full justify-between pr-1.5 pl-5 sm:w-auto">
+          {pending ? "Sending…" : "Send message"}
+          <ButtonIcon>
+            <ArrowUpRight size={15} strokeWidth={1.75} />
+          </ButtonIcon>
+        </Button>
+      </Magnetic>
     </form>
   );
 }

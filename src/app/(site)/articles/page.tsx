@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowSwap } from "@/components/ui/arrow-swap";
 import { PageHeader } from "@/components/ui/panel";
 import { articles } from "@/lib/data/articles";
 import { cn, rise } from "@/lib/utils";
@@ -31,7 +31,8 @@ export default function ArticlesPage() {
                 href={a.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex h-full flex-col rounded-[22px] bg-surface p-6 shadow-card ring-1 ring-border transition-[transform,box-shadow] duration-500 ease-out-expo hover:-translate-y-1 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-7"
+                data-spotlight
+                className="group relative flex h-full flex-col rounded-[22px] bg-surface p-6 shadow-card ring-1 ring-border transition-[transform,box-shadow] duration-500 ease-out-expo hover:-translate-y-1 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-7"
               >
                 <div className="flex items-start justify-between gap-4">
                   <p className="eyebrow">
@@ -41,7 +42,7 @@ export default function ArticlesPage() {
                     aria-hidden="true"
                     className="-mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-fg-muted ring-1 ring-border transition-[background-color,color,box-shadow] duration-500 ease-out-expo group-hover:bg-ink group-hover:text-ink-fg group-hover:ring-ink"
                   >
-                    <ArrowUpRight size={14} strokeWidth={1.75} />
+                    <ArrowSwap size={14} />
                   </span>
                 </div>
                 <div

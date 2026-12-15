@@ -241,6 +241,86 @@ body::after {
   }
 }
 
+/* Smooth scroll (Lenis). Same rules as lenis/dist/lenis.css. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Underline that draws in from the left on hover and leaves to the right. */
+.link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 100% 100%;
+  background-size: 0% 1px;
+  transition: background-size 0.55s var(--ease-out-expo);
+}
+.link-draw:hover,
+.group:hover .link-draw,
+.group:focus-visible .link-draw {
+  background-position: 0% 100%;
+  background-size: 100% 1px;
+}
+
+/*
+ * Spotlight: a soft light and a lit edge follow the pointer across cards marked
+ * data-spotlight. Spotlight.tsx writes --mx/--my. Mouse and trackpad only.
+ */
+@media (hover: hover) and (pointer: fine) {
+  [data-spotlight] {
+    isolation: isolate;
+  }
+  [data-spotlight]::before,
+  [data-spotlight]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s var(--ease-out-expo);
+  }
+  [data-spotlight]::before {
+    z-index: -1;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 0%),
+      color-mix(in srgb, var(--accent) var(--spot-strength, 13%), transparent),
+      transparent 62%
+    );
+  }
+  [data-spotlight]::after {
+    z-index: 2;
+    padding: 1px;
+    background: radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 0%),
+      color-mix(in srgb, var(--accent) 85%, transparent),
+      transparent 70%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+  [data-spotlight]:hover::before,
+  [data-spotlight]:hover::after {
+    opacity: 1;
+  }
+}
+
 ::selection {
   background: var(--accent);
   color: var(--surface);

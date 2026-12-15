@@ -2,8 +2,8 @@
 
 import { ArrowUpRight } from "lucide-react";
 import { Button, ButtonIcon, type ButtonProps } from "@/components/ui/button";
+import { Magnetic } from "@/components/ui/magnetic";
 import { profile } from "@/lib/site";
-import { cn } from "@/lib/utils";
 
 declare global {
   interface Window {
@@ -42,11 +42,13 @@ export function BookCallButton({
   }
 
   return (
-    <Button onClick={open} variant={variant} className={cn("pr-1.5 pl-5", className)}>
-      {label}
-      <ButtonIcon>
-        <ArrowUpRight size={15} strokeWidth={1.75} />
-      </ButtonIcon>
-    </Button>
+    <Magnetic className={className}>
+      <Button onClick={open} variant={variant} className="pr-1.5 pl-5">
+        {label}
+        <ButtonIcon>
+          <ArrowUpRight size={15} strokeWidth={1.75} />
+        </ButtonIcon>
+      </Button>
+    </Magnetic>
   );
 }

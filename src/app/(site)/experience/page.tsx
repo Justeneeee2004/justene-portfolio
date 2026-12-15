@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowSwap } from "@/components/ui/arrow-swap";
 import { Bullet, PageHeader, Panel } from "@/components/ui/panel";
 import { experience, education } from "@/lib/data/experience";
 import { work } from "@/lib/data/work";
@@ -48,13 +48,8 @@ export default function ExperiencePage() {
                       rel="noopener noreferrer"
                       className="group inline-flex items-center gap-0.5 font-medium text-fg-muted transition-colors hover:text-fg"
                     >
-                      {role.company}
-                      <ArrowUpRight
-                        size={13}
-                        strokeWidth={1.75}
-                        aria-hidden="true"
-                        className="transition-transform duration-300 ease-out-expo group-hover:-translate-y-px group-hover:translate-x-px"
-                      />
+                      <span className="link-draw">{role.company}</span>
+                      <ArrowSwap size={13} />
                     </a>
                   ) : (
                     <span className="font-medium text-fg-muted">{role.company}</span>

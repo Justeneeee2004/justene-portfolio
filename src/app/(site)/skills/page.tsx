@@ -36,11 +36,12 @@ export default function SkillsPage() {
           <li
             key={c.title}
             className={cn(
-              "rise relative flex flex-col overflow-hidden rounded-[22px] p-6 shadow-card ring-1 sm:p-7",
+              "group rise relative flex flex-col overflow-hidden rounded-[22px] p-6 shadow-card ring-1 transition-shadow duration-500 ease-out-expo hover:shadow-lift sm:p-7",
               c.primary ? "bg-feature text-feature-fg ring-border sm:col-span-2 xl:col-span-6" : "bg-surface ring-border",
               spans[i]
             )}
             style={rise(i + 1)}
+            data-spotlight
           >
             {c.primary && (
               <div
@@ -51,7 +52,7 @@ export default function SkillsPage() {
             <div className="relative flex items-center gap-3">
               <span
                 className={cn(
-                  "inline-flex h-10 w-10 items-center justify-center rounded-xl ring-1",
+                  "inline-flex h-10 w-10 items-center justify-center rounded-xl ring-1 transition-transform duration-500 ease-out-expo group-hover:-rotate-6 group-hover:scale-110",
                   c.primary ? "bg-feature-fg/10 ring-feature-fg/15" : "bg-bg ring-border"
                 )}
               >
@@ -79,7 +80,7 @@ export default function SkillsPage() {
                 <li key={s}>
                   <Chip
                     className={
-                      c.primary ? "bg-feature-fg/10 text-feature-fg ring-feature-fg/15 px-3 py-1.5 text-[13px]" : undefined
+                      c.primary ? "bg-feature-fg/10 px-3 py-1.5 text-[13px] leading-[1.6] text-feature-fg ring-feature-fg/15" : undefined
                     }
                   >
                     {s}

@@ -8,12 +8,13 @@ import { cn } from "@/lib/utils";
  */
 export function PortraitCover({
   className,
-  priority,
+  eager,
   sizes = "320px",
   children,
 }: {
   className?: string;
-  priority?: boolean;
+  /** Load at once with high priority: set it where the portrait is the first thing seen. */
+  eager?: boolean;
   sizes?: string;
   children?: React.ReactNode;
 }) {
@@ -33,8 +34,9 @@ export function PortraitCover({
           alt={`Portrait of ${profile.name}`}
           fill
           sizes={sizes}
-          priority={priority}
-          className="object-cover object-top"
+          loading={eager ? "eager" : "lazy"}
+          fetchPriority={eager ? "high" : "auto"}
+          className="object-cover object-top transition-transform duration-[1400ms] ease-out-expo group-hover:scale-[1.035]"
         />
       </div>
       <div
