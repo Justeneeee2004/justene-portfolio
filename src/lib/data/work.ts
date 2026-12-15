@@ -17,6 +17,8 @@ export interface WorkTestimonial {
   author: string;
   role: string;
   business: string;
+  /** Where the client is (latitude, longitude), for their dot on the overview's globe. */
+  location?: [lat: number, lng: number];
 }
 
 export interface WorkImageGroup {
@@ -139,6 +141,7 @@ export const work: WorkDetail[] = [
         author: "Maria L.",
         role: "Owner",
         business: "Aesthetic Clinic, Davao City",
+        location: [7.0731, 125.6128],
       },
       {
         quote:
@@ -146,6 +149,7 @@ export const work: WorkDetail[] = [
         author: "Joshua R.",
         role: "Founder",
         business: "Salon & Spa, Panabo City",
+        location: [7.3081, 125.6842],
       },
     ],
     techStack: [
